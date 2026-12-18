@@ -57,6 +57,9 @@
 
 ## Docs
 
-- [README](https://github.com/khasky/agent-skills/blob/main/README.md): full catalog with per-agent install paths (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, opencode, Amp).
-- [CONTRIBUTING](https://github.com/khasky/agent-skills/blob/main/CONTRIBUTING.md): when a new skill is justified, the frontmatter contract, body templates, rating vocabularies.
+- [README](https://github.com/khasky/agent-skills/blob/main/README.md): the catalog, per-agent install commands, and which skills run by command only.
+- [CONTRIBUTING](https://github.com/khasky/agent-skills/blob/main/CONTRIBUTING.md): the skill format, the rules a change has to meet, and the checks CI runs.
+- [AGENTS.md](https://github.com/khasky/agent-skills/blob/main/AGENTS.md): those rules in full, each with its reason.
+- [Skill dependencies](https://github.com/khasky/agent-skills/blob/main/docs/skill-dependencies.md): which skills read a reference file that ships with another.
+- [Sources](https://github.com/khasky/agent-skills/blob/main/docs/SOURCES.md): third-party work a skill adapts or follows.
 - [LICENSE](https://github.com/khasky/agent-skills/blob/main/LICENSE): MIT.

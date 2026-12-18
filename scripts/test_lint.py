@@ -102,11 +102,11 @@ CASES: list[tuple[str, str, str, Callable[[pathlib.Path], None]]] = [
                 edit(c, f"{SKILLS}/bug-fix/SKILL.md", lambda t: t + "\nSee `references/long-notes.md`.\n"))),
     ("a reference nothing names", "named somewhere", "orphan-notes.md",
      lambda c: write(c, f"{SKILLS}/bug-fix/references/orphan-notes.md", "# Notes\n")),
-    ("a cross-skill link the README does not list", "listed in the README", "does not list it",
+    ("a cross-skill link the dependency table does not list", "cross-skill references", "does not list it",
      lambda c: edit(c, f"{SKILLS}/bug-fix/SKILL.md",
                     lambda t: t + "\nWords from `humanize-en/references/lexicon.md`.\n")),
-    ("a README dependency row nothing reads", "listed in the README", "which no file of",
-     lambda c: edit(c, "README.md", lambda t: t.replace(
+    ("a dependency row nothing reads", "cross-skill references", "which no file of",
+     lambda c: edit(c, "docs/skill-dependencies.md", lambda t: t.replace(
          "| pentest | `security-audit/references/checklists.md` |",
          "| pentest | `security-audit/references/checklists.md`, `security-audit/references/none.md` |"))),
     ("a skill that lost the untrusted-data sentence", "untrusted", "code-review/SKILL.md",

@@ -414,9 +414,12 @@ def references_are_reachable() -> list[str]:
 CROSS_SKILL_REFERENCE = re.compile(r"([a-z0-9][a-z0-9-]*)/references/([A-Za-z0-9_*-]+(?:\.[A-Za-z0-9_-]+)*\.md)")
 
 
+DEPENDENCIES = "docs/skill-dependencies.md"
+
+
 def skill_dependencies_are_documented() -> list[str]:
     # A link into another skill's references/ breaks when one skill is
-    # installed alone, so the README lists every such link and this gate keeps
+    # installed alone, so docs/skill-dependencies.md lists every such link and this gate keeps
     # the list exact in both directions.
     actual: dict[str, set[str]] = {}
     for path in tracked():
@@ -428,12 +431,11 @@ def skill_dependencies_are_documented() -> list[str]:
             if skill != own and (SKILLS / skill).is_dir():
                 actual.setdefault(own, set()).add(f"{skill}/references/{name}")
 
-    readme = read(ROOT / "README.md")
-    section = re.search(r"^## Skill dependencies\n(.*?)(?=^## )", readme, re.M | re.S)
-    if not section:
-        return ["README.md has no '## Skill dependencies' section"]
+    table = ROOT / DEPENDENCIES
+    if not table.exists():
+        return [f"{DEPENDENCIES} is missing"]
     listed: dict[str, set[str]] = {}
-    for skill, cells in re.findall(r"^\| ([a-z0-9-]+) \| (.+) \|$", section.group(1), re.M):
+    for skill, cells in re.findall(r"^\| ([a-z0-9-]+) \| (.+) \|$", read(table), re.M):
         listed[skill] = set(re.findall(r"`([^`]+)`", cells))
 
     fail = []
@@ -441,9 +443,9 @@ def skill_dependencies_are_documented() -> list[str]:
         missing = actual.get(skill, set()) - listed.get(skill, set())
         extra = listed.get(skill, set()) - actual.get(skill, set())
         for item in sorted(missing):
-            fail.append(f"{skill} reads {item} and the README dependency table does not list it")
+            fail.append(f"{skill} reads {item} and {DEPENDENCIES} does not list it")
         for item in sorted(extra):
-            fail.append(f"README dependency table lists {skill} -> {item}, which no file of {skill} reads")
+            fail.append(f"{DEPENDENCIES} lists {skill} -> {item}, which no file of {skill} reads")
     return fail
 
 
@@ -673,7 +675,7 @@ CHECKS = [
     ("SKILL.md stays inside the word budget", skill_word_budget),
     ("references stay inside the line budget", reference_line_budget),
     ("every reference file is named somewhere", references_are_reachable),
-    ("cross-skill references are listed in the README", skill_dependencies_are_documented),
+    ("cross-skill references are listed in docs/skill-dependencies.md", skill_dependencies_are_documented),
     ("skills that read external text mark it untrusted", untrusted_input_is_marked),
     ("eval sets are well formed", eval_sets_are_well_formed),
     ("plugin manifests parse and agree", plugin_manifests_agree),

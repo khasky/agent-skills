@@ -11,31 +11,18 @@ Skills for AI coding agents: code review, test writing, design docs, debugging, 
 
 Works with Claude Code, Claude.ai, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, opencode, Amp, Windsurf, Antigravity, Kilo Code, Qwen Code, Kimi Code, Grok Build, and any other agent that supports the standard.
 
-## Contents
+## Repository layout
 
-- [Agent Skills](#agent-skills)
-  - [Contents](#contents)
-  - [Quick start](#quick-start)
-  - [Install as a plugin](#install-as-a-plugin)
-  - [Skills](#skills)
-    - [Code review](#code-review)
-    - [Code quality and refactoring](#code-quality-and-refactoring)
-    - [Testing](#testing)
-    - [Design and planning](#design-and-planning)
-    - [Understanding a codebase](#understanding-a-codebase)
-    - [Debugging and reliability](#debugging-and-reliability)
-    - [Audits](#audits)
-    - [Git and repository operations](#git-and-repository-operations)
-    - [Agent maintenance](#agent-maintenance)
-    - [Writing and text](#writing-and-text)
-    - [Content marketing](#content-marketing)
-  - [Usage examples](#usage-examples)
-  - [Command-only skills](#command-only-skills)
-  - [Skill dependencies](#skill-dependencies)
-  - [Skill format](#skill-format)
-  - [Contributing](#contributing)
-  - [Related](#related)
-  - [License](#license)
+```text
+skills/       # one folder per skill: SKILL.md, references/, evals/
+scripts/      # lint.py, every gate CI runs, with its tests and the optional pre-commit hook
+docs/         # skill dependencies, sources
+assets/       # the plugin icon
+AGENTS.md     # the rules for changing this repository
+llms.txt      # index of every skill for LLMs
+```
+
+Plugin manifests live in `.claude-plugin/`, `.codex-plugin/`, `.grok-plugin/`, `plugin.json` (Agent Plugins 1.0, which Copilot CLI, Cursor and Antigravity read), `gemini-extension.json`, `qwen-extension.json` and `kimi.plugin.json`. Every version is tagged `vX.Y.Z` and published as a [release](https://github.com/khasky/agent-skills/releases); Kimi Code installs the latest one.
 
 ## Quick start
 
@@ -48,6 +35,8 @@ npx skills add ./skills -g -s "*" -a claude-code codex gemini-cli -y
 The [skills CLI](https://github.com/vercel-labs/skills) installs every skill globally into Claude Code, Codex, and Gemini CLI. Change `-a` to pick agents (`-a "*"` installs to every detected agent). To skip the clone, `npx skills add khasky/agent-skills` installs straight from GitHub.
 
 Update with `git pull` in the clone, or `npx skills update -g` if the CLI copied instead of linking (check `ls -l ~/.agents/skills`: an entry with no link target is a copy). Re-run `skills add` to pick up new skills.
+
+Installing one skill alone (`-s <name>`) can leave a link into a sibling's `references/` dangling: [docs/skill-dependencies.md](docs/skill-dependencies.md) lists which skills to add with it.
 
 ### A skill that shares a name with a built-in command
 
@@ -81,7 +70,6 @@ The plugin installs every skill at once and updates with the repository. Pick th
 
 Qwen Code prefixes a plugin skill with the extension name: `agent-skills:code-review`. Kimi Code runs one as `/skill:agent-skills:code-review`. CI installs the plugin into Claude Code, Codex, Copilot CLI, Gemini CLI and Qwen Code on every push; the other rows follow each agent's documentation.
 
-Plugin manifests live in `.claude-plugin/`, `.codex-plugin/`, `.grok-plugin/`, `plugin.json` (Agent Plugins 1.0, which Copilot CLI, Cursor and Antigravity read), `gemini-extension.json`, `qwen-extension.json` and `kimi.plugin.json`. Every version is tagged `vX.Y.Z` and published as a [release](https://github.com/khasky/agent-skills/releases); Kimi Code installs the latest one.
 
 ## Skills
 
@@ -192,7 +180,7 @@ All audits are read-only and end in a SHIP / FIX / BLOCK verdict where they gate
 | [content-image-adapter](skills/content-image-adapter) | Adapts one image into a horizontal 16:9 and a vertical 9:16 version for social platforms |
 | [content-publisher](skills/content-publisher) | Publishes a post batch to the user's own accounts through their live browser, with dedup and scheduling |
 
-## Usage examples
+## Usage
 
 Skills trigger on intent, so plain requests work. Naming a skill makes the choice deterministic:
 
@@ -216,57 +204,6 @@ In Claude Code these carry `disable-model-invocation: true`: type `/agent-skills
 `scripts/lint.py` fails when this list and the skills' frontmatter disagree, and when a skill tells the agent to start one of them itself.
 
 
-## Skill dependencies
-
-Some skills read a reference file that ships with another skill instead of keeping their own copy, so one vocabulary or platform table has one source. The plugin and the Quick start install every skill, and nothing breaks. Installing a single skill (`npx skills add ... -s <name>`) leaves these links dangling: install the skills in its row too.
-
-| Skill | Reads from other skills |
-| --- | --- |
-| code-cleanup | `architecture-audit/references/design-vocabulary.md`, `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
-| code-standards | `humanize-en/references/lexicon.md` |
-| content-campaign | `content-publisher/references/browser-interaction.md`, `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
-| content-image-adapter | `content-campaign/references/platforms.md` |
-| content-publisher | `content-campaign/references/platforms.md`, `content-repurpose/references/authored-style.md`, `content-repurpose/references/forms.md` |
-| content-repurpose | `content-campaign/references/platforms.md`, `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
-| content-voice | `content-publisher/references/browser-interaction.md` |
-| document-style | `humanize-en/references/chatbot-artifacts.md`, `humanize-en/references/domain-*.md`, `humanize-en/references/language-patterns.md`, `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md`, `humanize-en/references/structural-style-patterns.md` |
-| git-commit-plan | `humanize-en/references/lexicon.md` |
-| grammar-check | `humanize-en/references/spelling-variants.md` |
-| pentest | `security-audit/references/checklists.md` |
-| root-cause | `humanize-en/references/domain-postmortems.md` |
-| slop-audit | `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
-| style-mimic | `content-publisher/references/browser-interaction.md`, `humanize-en/references/spelling-variants.md` |
-| test-writing | `architecture-audit/references/design-vocabulary.md` |
-| translate-ru-en | `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
-
-`scripts/lint.py` fails when this table and the links in the skills disagree.
-
-## Skill format
-
-Each skill follows the [Agent Skills specification](https://agentskills.io/specification):
-
-```text
-skills/<skill-name>/
-├── SKILL.md          # required: YAML frontmatter (name, description) + instructions
-└── references/       # optional: detailed docs the agent loads on demand
-```
-
-A skill is Markdown and nothing else: no scripts, templates or fixtures, so nothing here runs the author's code on your machine. The frontmatter `description` tells the agent when to activate; the body loads only on activation, and `references/` only when needed.
-
-Reports share two vocabularies: findings are rated `Critical / High / Medium / Low / Informational`, and release-gating audits end in `SHIP / FIX / BLOCK`, paired with `NOT ASSESSED` for what could not be checked.
-
-## Contributing
-
-One gate, the same locally and in CI:
-
-```bash
-python3 scripts/lint.py          # run the gates by hand
-python3 scripts/test_lint.py     # prove each gate fails on a broken copy
-python3 scripts/install-hooks.py # once per clone: run them before every commit
-```
-
-Each skill went through three passes: a survey of public collections and documented practice (kernel patch rules, OWASP, WCAG, PTES, NIST SP 800-115), a distillation that keeps only what changes an agent's output, and rounds of use on real repositories. Skills are self-contained, portable, stack-agnostic, and end with the check that proves the claim.
-
 ## Related
 
 - [Silverback](https://github.com/khasky/silverback) — the base, tool-agnostic ruleset every agent imports. Rules keep everyday work in line; skills here handle the jobs you name. Install both.
@@ -274,6 +211,10 @@ Each skill went through three passes: a survey of public collections and documen
 - [Claude Code Token Optimization](https://github.com/khasky/claude-code-token-optimization) — the token-efficiency layer.
 - [Claude Code Security Audit](https://github.com/khasky/claude-code-security-audit) — the layered security-audit workflow.
 
+## Contributing
+
+A skill is Markdown that ends with the check proving its claim, and it ships nothing that runs. See [CONTRIBUTING.md](CONTRIBUTING.md) for the format, the rules and the checks CI runs.
+
 ## License
 
-Released under the [MIT license](LICENSE). The [humanize-en](skills/humanize-en) skill adapts material from [humanizer-ru](https://github.com/Vladimir-Human/humanizer-ru) and, for its venue rules, editing-trace tests and evidence ledger, from [sepia](https://github.com/Nanako0129/sepia); [seo-audit](skills/seo-audit) cross-checked its Google-policy detail against [claude-seo](https://github.com/AgriciDaniel/claude-seo), from which it also took the falsifiability line on every recommendation, the fix-ordering rule and the refusal of unsafe fetch targets, and took its collection mechanics from [on-page-seo](https://github.com/AgriciDaniel/on-page-seo); its two-axis verdict follows [claude-seo-ai](https://github.com/Hainrixz/claude-seo-ai) and its evidence-and-confidence contract follows [Agentic-SEO-Skill](https://github.com/Bhanunamikaze/Agentic-SEO-Skill). [agents-md-generator](skills/agents-md-generator) takes its section set and its differences-only nested files from [agentseed](https://github.com/avinshe/agentseed), and its file format from [agents.md](https://agents.md/). [code-explainer](skills/code-explainer) takes its signals-first method, its input forms and its reading-path and open-questions sections from [ExplainThisRepo](https://github.com/calchiwo/ExplainThisRepo). [code-docs](skills/code-docs) takes its dependency-graph method — symbol resolution, topological order, bottom-up summaries — from [AutoDocs](https://github.com/TrySita/AutoDocs).
+Released under the [MIT license](LICENSE). Third-party material is credited in [docs/SOURCES.md](docs/SOURCES.md).
