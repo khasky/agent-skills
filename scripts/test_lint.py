@@ -86,6 +86,8 @@ CASES: list[tuple[str, str, str, Callable[[pathlib.Path], None]]] = [
      lambda c: edit(c, "kimi.plugin.json", lambda t: t.replace('"skills": "./skills/",', "", 1))),
     ("a Grok manifest left behind on a version bump", "manifests", ".grok-plugin/plugin.json version",
      lambda c: edit(c, ".grok-plugin/plugin.json", lambda t: t.replace('"version": "', '"version": "0.', 1))),
+    ("a marketplace that sources Silverback from somewhere else", "manifests", "marketplace.json lists",
+     lambda c: edit(c, ".claude-plugin/marketplace.json", lambda t: t.replace("khasky/silverback.git", "khasky/elsewhere.git", 1))),
     ("a skill missing from the README table", "both catalogs", "README table",
      lambda c: edit(c, "README.md",
                     lambda t: "\n".join(l for l in t.split("\n") if not l.startswith("| [bug-fix]")))),

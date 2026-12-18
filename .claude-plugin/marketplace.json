@@ -5,14 +5,46 @@
     "name": "Khasky",
     "url": "https://github.com/khasky"
   },
-  "description": "The Agent Skills collection, installable as a Claude Code plugin.",
+  "description": "Khasky's plugins for AI coding agents: the Silverback ruleset and the Agent Skills collection.",
   "plugins": [
     {
       "name": "agent-skills",
       "source": "./",
       "description": "Skills for AI coding agents: code review, test writing, design docs, debugging, security and dependency audits, git history surgery, refactoring, copywriting, and cleaning up AI-written code and text.",
       "license": "MIT",
-      "keywords": ["code-review", "testing", "security", "audit", "refactoring", "debugging", "git", "documentation", "copywriting", "content", "ai-cleanup"]
+      "keywords": [
+        "code-review",
+        "testing",
+        "security",
+        "audit",
+        "refactoring",
+        "debugging",
+        "git",
+        "documentation",
+        "copywriting",
+        "content",
+        "ai-cleanup"
+      ]
+    },
+    {
+      "name": "silverback",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/khasky/silverback.git"
+      },
+      "description": "One tool-agnostic ruleset for AI coding agents, loaded at session start instead of by hand: boundaries, security, a verification gate, the lazy-senior-dev coding ladder, commit conventions, plus on-demand modules across the stack.",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "agents-md",
+        "rules",
+        "coding-standards",
+        "verification",
+        "security",
+        "commits",
+        "code-review",
+        "debugging"
+      ]
     }
   ]
 }

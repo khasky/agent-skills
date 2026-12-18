@@ -26,7 +26,7 @@ Plugin manifests live in `.claude-plugin/`, `.codex-plugin/`, `.grok-plugin/`, `
 
 ## Install as a plugin
 
-The plugin installs every skill at once and updates with the repository. Pick the plugin or the [manual install](#install-manually), not both.
+The plugin installs every skill at once and updates with the repository. Pick the plugin or the [manual install](#install-manually), not both. The `khasky` marketplace also lists [Silverback](https://github.com/khasky/silverback) (`silverback@khasky`), so one `marketplace add` serves both plugins.
 
 | Agent | Install | Update | Uninstall |
 |---|---|---|---|

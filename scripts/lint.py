@@ -559,6 +559,9 @@ def eval_sets_are_well_formed() -> list[str]:
     return fail
 
 
+SILVERBACK = {"source": "url", "url": "https://github.com/khasky/silverback.git"}
+
+
 def plugin_manifests_agree() -> list[str]:
     # The .claude-plugin pair is the Claude Code install path. They carry the
     # repo's own name and are easy to leave behind on a rename.
@@ -569,9 +572,15 @@ def plugin_manifests_agree() -> list[str]:
     fail = []
     if plugin.get("name") != "agent-skills":
         fail.append(f"plugin.json name is {plugin.get('name')!r}")
-    entries = [p.get("name") for p in market.get("plugins", [])]
-    if entries != [plugin["name"]]:
-        fail.append(f"marketplace.json lists {entries}, expected [{plugin['name']!r}]")
+    # Both khasky repositories declare the same marketplace with the same two
+    # plugins, this one from the checkout and Silverback by url: two
+    # marketplaces of one name cannot be added side by side, so each has to
+    # offer everything the other does.
+    if market.get("name") != "khasky":
+        fail.append(f"marketplace.json is named {market.get('name')!r}, expected 'khasky'")
+    entries = {p.get("name"): p.get("source") for p in market.get("plugins", [])}
+    if entries != {plugin["name"]: "./", "silverback": SILVERBACK}:
+        fail.append(f"marketplace.json lists {entries}, expected {plugin['name']!r} from './' and 'silverback' from {SILVERBACK['url']}")
     for key in ("description", "version", "license"):
         if not plugin.get(key):
             fail.append(f"plugin.json is missing {key}")
@@ -612,11 +621,15 @@ def plugin_manifests_agree() -> list[str]:
     # Codex reads its own marketplace before .claude-plugin/. A url source there
     # installs from the remote branch instead of the checkout it was added from.
     codex_market = json.loads(read(ROOT / ".agents" / "plugins" / "marketplace.json"))
-    entries = codex_market.get("plugins", [])
-    if [p.get("name") for p in entries] != [plugin["name"]]:
-        fail.append(f".agents/plugins/marketplace.json lists {[p.get('name') for p in entries]}, expected [{plugin['name']!r}]")
-    elif entries[0].get("source") != {"source": "local", "path": "./"}:
-        fail.append(f".agents/plugins/marketplace.json sources the plugin from {entries[0].get('source')!r}, not the repository itself")
+    entries = {p.get("name"): p.get("source") for p in codex_market.get("plugins", [])}
+    if codex_market.get("name") != "khasky":
+        fail.append(f".agents/plugins/marketplace.json is named {codex_market.get('name')!r}, expected 'khasky'")
+    if set(entries) != {plugin["name"], "silverback"}:
+        fail.append(f".agents/plugins/marketplace.json lists {sorted(entries)}, expected [{plugin['name']!r}, 'silverback']")
+    elif entries[plugin["name"]] != {"source": "local", "path": "./"}:
+        fail.append(f".agents/plugins/marketplace.json sources the plugin from {entries[plugin['name']]!r}, not the repository itself")
+    elif entries["silverback"] != SILVERBACK:
+        fail.append(f".agents/plugins/marketplace.json sources silverback from {entries['silverback']!r}, expected {SILVERBACK['url']}")
     return fail
 
 
