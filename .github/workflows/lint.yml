@@ -83,7 +83,7 @@ jobs:
           # The CLI prints the list to stderr, so both streams go to the file.
           gemini extensions list > list.txt 2>&1
           cat list.txt
-          grep -q 'awesome-code-review' list.txt
+          grep -q 'code-review' list.txt
 
       - name: Qwen Code
         run: |
