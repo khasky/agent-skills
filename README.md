@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Emojery](https://api.emojery.app/badge/github/khasky/agent-skills.svg)](https://emojery.app/react?t=github/khasky/agent-skills)
 
 > [!NOTE]
-> Agent Skills continues **[khasky/awesome-agent-skills](https://github.com/khasky/awesome-agent-skills)**, now archived. The plugin is renamed, and since 2.0.0 the skills carry no `awesome-` prefix: `awesome-code-review` is now `code-review`. Coming from the `awesome-agent-skills` plugin: uninstall it and install `agent-skills` as shown in [Install as a plugin](#install-as-a-plugin).
+> Agent Skills continues **[khasky/awesome-agent-skills](https://github.com/khasky/awesome-agent-skills)**, now archived. Coming from the `awesome-agent-skills` plugin: uninstall it and install `agent-skills` as shown in [Install as a plugin](#install-as-a-plugin).
 
 Skills for AI coding agents: code review, test writing, design docs, debugging, security audits, refactoring, and cleaning up AI-written code and text. Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskills.io) format, distilled from public collections and large open-source practice, then sharpened on real repositories.
 
@@ -40,7 +40,7 @@ Installing one skill alone (`-s <name>`) can leave a link into a sibling's `refe
 
 ### A skill that shares a name with a built-in command
 
-Since 2.0.0 the skills carry no prefix, and one of them, `code-review`, has the name of a command Claude Code ships. Installed as a plugin nothing collides: the skill is `/agent-skills:code-review` and the built-in `/code-review` stays as it was. The Quick start puts the folder at `~/.claude/skills/code-review`, and Claude Code then runs this skill for `/code-review` in place of its own.
+One skill, `code-review`, has the name of a command Claude Code ships. Installed as a plugin nothing collides: the skill is `/agent-skills:code-review` and the built-in `/code-review` stays as it was. The Quick start puts the folder at `~/.claude/skills/code-review`, and Claude Code then runs this skill for `/code-review` in place of its own.
 
 The simplest way round it is the plugin. To keep a standalone install and both commands, leave that one skill out and add it under another name:
 
