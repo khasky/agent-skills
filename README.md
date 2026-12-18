@@ -24,36 +24,9 @@ llms.txt      # index of every skill for LLMs
 
 Plugin manifests live in `.claude-plugin/`, `.codex-plugin/`, `.grok-plugin/`, `plugin.json` (Agent Plugins 1.0, which Copilot CLI, Cursor and Antigravity read), `gemini-extension.json`, `qwen-extension.json` and `kimi.plugin.json`. Every version is tagged `vX.Y.Z` and published as a [release](https://github.com/khasky/agent-skills/releases); Kimi Code installs the latest one.
 
-## Quick start
-
-```bash
-git clone https://github.com/khasky/agent-skills.git
-cd agent-skills
-npx skills add ./skills -g -s "*" -a claude-code codex gemini-cli -y
-```
-
-The [skills CLI](https://github.com/vercel-labs/skills) installs every skill globally into Claude Code, Codex, and Gemini CLI. Change `-a` to pick agents (`-a "*"` installs to every detected agent). To skip the clone, `npx skills add khasky/agent-skills` installs straight from GitHub.
-
-Update with `git pull` in the clone, or `npx skills update -g` if the CLI copied instead of linking (check `ls -l ~/.agents/skills`: an entry with no link target is a copy). Re-run `skills add` to pick up new skills.
-
-Installing one skill alone (`-s <name>`) can leave a link into a sibling's `references/` dangling: [docs/skill-dependencies.md](docs/skill-dependencies.md) lists which skills to add with it.
-
-### A skill that shares a name with a built-in command
-
-One skill, `code-review`, has the name of a command Claude Code ships. Installed as a plugin nothing collides: the skill is `/agent-skills:code-review` and the built-in `/code-review` stays as it was. The Quick start puts the folder at `~/.claude/skills/code-review`, and Claude Code then runs this skill for `/code-review` in place of its own.
-
-The simplest way round it is the plugin. To keep a standalone install and both commands, leave that one skill out and add it under another name:
-
-```bash
-npx skills add ./skills -g -s "*" --exclude code-review -a claude-code -y
-npx skills add ./skills -g -s code-review --rename change-review -a claude-code -y
-```
-
-The same two commands settle any other agent whose own command has a skill's name.
-
 ## Install as a plugin
 
-The plugin installs every skill at once and updates with the repository. Pick the plugin or the Quick start, not both.
+The plugin installs every skill at once and updates with the repository. Pick the plugin or the [manual install](#install-manually), not both.
 
 | Agent | Install | Update | Uninstall |
 |---|---|---|---|
@@ -70,6 +43,35 @@ The plugin installs every skill at once and updates with the repository. Pick th
 
 Qwen Code prefixes a plugin skill with the extension name: `agent-skills:code-review`. Kimi Code runs one as `/skill:agent-skills:code-review`. CI installs the plugin into Claude Code, Codex, Copilot CLI, Gemini CLI and Qwen Code on every push; the other rows follow each agent's documentation.
 
+
+## Install manually
+
+Without a plugin, the [skills CLI](https://github.com/vercel-labs/skills) copies or links the skill folders into each agent's own skills directory:
+
+```bash
+git clone https://github.com/khasky/agent-skills.git
+cd agent-skills
+npx skills add ./skills -g -s "*" -a claude-code codex gemini-cli -y
+```
+
+This installs every skill globally into Claude Code, Codex, and Gemini CLI. Change `-a` to pick agents (`-a "*"` installs to every detected agent). To skip the clone, `npx skills add khasky/agent-skills` installs straight from GitHub.
+
+Update with `git pull` in the clone, or `npx skills update -g` if the CLI copied instead of linking (check `ls -l ~/.agents/skills`: an entry with no link target is a copy). Re-run `skills add` to pick up new skills.
+
+Installing one skill alone (`-s <name>`) can leave a link into a sibling's `references/` dangling: [docs/skill-dependencies.md](docs/skill-dependencies.md) lists which skills to add with it.
+
+### A skill that shares a name with a built-in command
+
+One skill, `code-review`, has the name of a command Claude Code ships. Installed as a plugin nothing collides: the skill is `/agent-skills:code-review` and the built-in `/code-review` stays as it was. A manual install puts the folder at `~/.claude/skills/code-review`, and Claude Code then runs this skill for `/code-review` in place of its own.
+
+The simplest way round it is the plugin. To keep a standalone install and both commands, leave that one skill out and add it under another name:
+
+```bash
+npx skills add ./skills -g -s "*" --exclude code-review -a claude-code -y
+npx skills add ./skills -g -s code-review --rename change-review -a claude-code -y
+```
+
+The same two commands settle any other agent whose own command has a skill's name.
 
 ## Skills
 
@@ -199,7 +201,7 @@ Some skills never start on a matching request and run only when you name them. E
 - **Deletes, probes or edits widely**: **skills-purge**, **pentest**, **dependency-upgrade**, **code-cleanup**.
 - **Long or many-session runs**: **performance-optimize**, **code-review-jury**, **code-docs**, **git-commit-plan**, **content-campaign**, **style-mimic**.
 
-In Claude Code these carry `disable-model-invocation: true`: type `/agent-skills:<skill>` after a plugin install, `/<skill>` after the Quick start. A skill that needs one of them says so and leaves the run to you. The field is Claude Code's, not part of the Agent Skills specification, so an agent that does not read it still matches these skills by description; there the confirmation gates inside each skill are what holds.
+In Claude Code these carry `disable-model-invocation: true`: type `/agent-skills:<skill>` after a plugin install, `/<skill>` after a manual install. A skill that needs one of them says so and leaves the run to you. The field is Claude Code's, not part of the Agent Skills specification, so an agent that does not read it still matches these skills by description; there the confirmation gates inside each skill are what holds.
 
 `scripts/lint.py` fails when this list and the skills' frontmatter disagree, and when a skill tells the agent to start one of them itself.
 
