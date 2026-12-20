@@ -1,6 +1,6 @@
 # Preflight checks
 
-The exact commands, per-host branching and extended rationale behind every numbered check in Phase 0 — read while running that phase, one section at a time. This file never decides anything on its own: the threshold that stops the run is stated in `SKILL.md`, not here.
+The exact commands, per-host branching and extended rationale behind every numbered check in Phase 0 — read while running that phase, one section at a time. This file never decides anything on its own: the threshold that stops the run is stated in `SKILL.md` and `references/preflight-steps.md`, not here.
 
 Contents:
 - A — Identity and credentials

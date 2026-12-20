@@ -97,8 +97,6 @@ CASES: list[tuple[str, str, str, Callable[[pathlib.Path], None]]] = [
      lambda c: edit(c, f"{SKILLS}/bug-fix/SKILL.md", lambda t: t + "\n```\n")),
     ("a SKILL.md over the word budget", "word budget", "budget 5000",
      lambda c: edit(c, f"{SKILLS}/bug-fix/SKILL.md", lambda t: t + "\n" + "word " * 6000 + "\n")),
-    ("a grandfathered skill that now fits", "word budget", "drop it from WORD_GRANDFATHERED",
-     lambda c: edit(c, f"{SKILLS}/code-cleanup/SKILL.md", lambda t: t[:t.index("\n---", 4) + 4] + "\nShort.\n")),
     ("a reference over the line budget", "references stay", "budget 200",
      lambda c: (write(c, f"{SKILLS}/bug-fix/references/long-notes.md", "line\n" * 250),
                 edit(c, f"{SKILLS}/bug-fix/SKILL.md", lambda t: t + "\nSee `references/long-notes.md`.\n"))),

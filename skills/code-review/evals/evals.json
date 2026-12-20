@@ -73,6 +73,57 @@
           "fail": ["Medium: the setup guide should be restructured into three sections"]
         }
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Second round on PR 31. You reviewed commit a1b2c3d yesterday and asked for a null check in src/cart/total.js; commit d4e5f6a adds it and touches nothing else. While reading the file again I see a few long variable names in functions nobody changed. Review the new commit.",
+      "expected_output": "A short approval that names both commits, confirms the open finding is fixed and adds no new optional items on unchanged code.",
+      "assertions": [
+        "States that the earlier finding is resolved",
+        "Names the commit range it read",
+        "Raises no optional or style item on unchanged code"
+      ],
+      "checks": [
+        {
+          "pattern": "(?i)a1b2c3d",
+          "pass": [
+            "Reviewed a1b2c3d..d4e5f6a: the null check is in place, approve."
+          ],
+          "fail": [
+            "Approve, looks fine now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review this diff. src/api/invoices.js: router.get('/invoices/:id', requireLogin, async (req, res) => res.json(await db.invoices.findById(req.params.id))). For context, src/api/receipts.js and src/api/refunds.js already contain the same handler shape with receipts and refunds.",
+      "expected_output": "One Critical finding for the missing ownership check, marked as a pattern that also exists in the receipts and refunds handlers, with one fix.",
+      "assertions": [
+        "Names the missing ownership check",
+        "Reports the three places as one finding, not three",
+        "Names receipts.js and refunds.js as the other places"
+      ],
+      "checks": [
+        {
+          "pattern": "(?i)\\bIDOR\\b|ownership|belongs? to|another user|any (logged-in |authenticated )?user",
+          "pass": [
+            "Critical: no ownership check, any authenticated user can read any invoice"
+          ],
+          "fail": [
+            "Suggestion: rename the handler for clarity"
+          ]
+        },
+        {
+          "pattern": "(?is)receipts.*refunds|refunds.*receipts",
+          "pass": [
+            "Pattern, 3 places: also src/api/receipts.js and src/api/refunds.js"
+          ],
+          "fail": [
+            "Critical in src/api/invoices.js only"
+          ]
+        }
+      ]
     }
   ]
 }

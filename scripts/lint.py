@@ -316,14 +316,6 @@ def skill_line_budget() -> list[str]:
     return fail + stale
 
 
-# Over the word budget when the gate arrived. The list only shrinks: a skill
-# leaves it the commit it fits, and nothing new joins it.
-WORD_GRANDFATHERED = {
-    "content-publisher", "content-campaign", "git-history-rebuild",
-    "content-repurpose", "code-cleanup",
-}
-
-
 def skill_word_budget() -> list[str]:
     # Lines undercount: one 2,600-character line passes a line budget while the
     # whole body still loads at activation. Words track what the agent pays.
@@ -334,11 +326,9 @@ def skill_word_budget() -> list[str]:
         if not path.exists():
             continue
         words = len(read(path).split())
-        if words > budget and folder.name not in WORD_GRANDFATHERED:
+        if words > budget:
             fail.append(f"{rel(path)}: {words} words (budget {budget}) - "
                         f"move detail into {folder.name}/references/")
-        if words <= budget and folder.name in WORD_GRANDFATHERED:
-            fail.append(f"{folder.name} now fits the word budget - drop it from WORD_GRANDFATHERED")
     return fail
 
 

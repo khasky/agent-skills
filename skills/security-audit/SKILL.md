@@ -14,13 +14,6 @@ Review code and config for common security issues so risks are identified, evide
 
 Read-only on the codebase: it reports findings and the remediation each calls for, and never applies an edit. The active phase (scanners, `npm audit`, registry lookups) is gated separately in step 2 and reads — it does not write either. A security fix belongs to whoever owns the code path, reviewed against the finding that motivated it; an audit that silently patches what it found leaves nobody able to check whether the patch closed the hole or moved it.
 
-## When to Activate
-
-- User asks for "security review", "security audit", or "check for vulnerabilities"
-- Before a release or after adding auth, payments, or sensitive data handling
-- Reviewing new or changed endpoints, file handling, or configuration
-- After adding a new dependency or external integration
-
 ## Work Process
 
 Split the work into a passive phase (reading source, config, and dependency manifests — no gate) and an active phase (running scanners, `npm audit`/`pip audit`, dependency resolution that reaches a registry, or any dynamic/network probe — behind the approval gate in step 2). Default to passive.
@@ -38,6 +31,13 @@ Split the work into a passive phase (reading source, config, and dependency mani
 11. Stop on impact — If an active step shows signs of affecting the running system or its data (errors, state changes, account lockouts), stop that step and report before continuing.
 
 Done when: every candidate on the worklist has an explicit verdict, every confirmed finding has been swept for variants across the repo, and the report states what this static pass could not see.
+
+## Anti-patterns (avoid in the remediation you specify)
+
+- Introducing new hardcoded secrets or logging secrets/PII.
+- Suggesting "add a comment" instead of removing or protecting the vulnerability.
+- Loosening a control to make something work: permissive CORS, a disabled TLS/certificate check, a relaxed CSP, or an auth bypass is never a fix and never enters a recommendation unprompted — name the blocked call and let the owner decide.
+- Claiming the entire application is "secure" after a single review; scope the review and recommend further steps.
 
 ## Parallelizing the passive phase (large scope)
 
@@ -58,28 +58,13 @@ Resource preflight (before fan-out): keep a wave to a few sub-agents, fewer when
 
 ## Reviewing a diff (PR mode)
 
-When the scope is a diff, triage by change type before reading line-by-line:
-
-| Change type | Primary risk | Look for |
-|---|---|---|
-| New endpoint/route | Missing auth/validation/rate-limit | auth check present, input validated, throttled |
-| DB query change | Injection, over-exposure | parameterized, no `SELECT *` leaking columns |
-| Auth/session logic | Privilege escalation, token misuse | token validation, no fail-open, scope checks |
-| File upload | Path traversal, RCE | MIME+size validation, stored outside web root |
-| New dependency | Supply chain / CVE | pinned, reputable, `npm audit` clean |
-| Env var / config | Hardcoded secret, fail-open default | not committed, no `or 'default'` |
-| CI workflow / lockfile / build script | Pipeline compromise | actions pinned by SHA, `permissions` scoped, no untrusted interpolation, lockfile diff reviewed |
+When the scope is a diff, triage by change type before reading line-by-line; the table is the last section of [references/checklists.md](references/checklists.md).
 
 ## Static analysis and its output
 
 Scanners are an active step (step 2 gate) — they execute rules over the tree and some resolve dependencies. Once approved, treat their output as leads, not findings. The runnable recipe — exact Semgrep/CodeQL commands, `--metrics=off`, the third-party rulesets (Trail of Bits, 0xdea, Decurity), Pro detection, SARIF merge, and the rule fixture-pair discipline — is in [references/static-analysis.md](references/static-analysis.md); load it before scanning. Then, on the output:
 
 - Every hit passes the same confidence gate as a hand-read finding: vulnerable pattern *and* attacker-controlled input confirmed by reading the code. A scanner ID in a report with no source trace behind it is a false positive waiting to be argued about in review.
-- Cite the real rule ID and its CWE (`python.flask.security.injection.sql-injection-with-format-string` → CWE-89), never a paraphrase — a reader must be able to re-run the exact rule.
-- When a confirmed class has no rule, write one. A rule ships with two fixtures: the vulnerable snippet it must match and the fixed snippet it must not. A rule with no failing fixture has never been proven to fire; a rule with no passing fixture will flag the fix.
-- Port a rule before re-deriving it — the same class in a second language is usually the same rule with different syntax, and the fixture pair carries over.
-- SARIF is the interchange format when the output has to reach CI, a code-scanning tab, or another tool. Emit it there; keep the human report separate — a SARIF dump is not an audit report.
-- Every suppression carries a reason and an expiry (`# nosec B608 — table name is an enum, not input; revisit <YYYY-QN>`). A bare `.semgrepignore` line, `# noqa`, or baseline file that nobody can date is how a real finding gets inherited as "already triaged".
 - Know the blind spots. Parsers under-report on templated code (Jinja2, ERB, JSX) and on anything reached through metaprogramming, ORMs, or decorators. A clean scan over those paths is `NOT ASSESSED`, not "clean" — read them by hand.
 
 ## Trust boundaries first
@@ -129,22 +114,7 @@ Then, for each finding:
 - **Compliance:** [optional — the control this maps to, e.g. SOC2 CC6.1, PCI-DSS 3.4, ASVS V2.1.1, WSTG-ATHN-03, alongside the CWE]
 ```
 
-Example of a populated finding:
-
-```markdown
-**[F1] src/auth/login.py:88** Missing rate limiting on /login — CWE-307, OWASP A07
-- **Issue:** The login endpoint accepts unlimited attempts per account and per IP.
-- **Prerequisites:** Anonymous attacker with a list of known emails; no account needed.
-- **Source trace:** `request.json['email']`/`['password']` (login.py:80) → `authenticate()` (login.py:88) with no attempt counter in between.
-- **Impact:** An attacker runs credential stuffing at thousands of guesses per minute against known emails.
-- **Evidence:** `login.py:88` calls `authenticate(email, password)` directly, no throttle, lockout, or counter check on the path.
-- **Reproduction:** Fire 1000× POST /login with one email and a password list; every attempt returns 200/401, never 429 or a lockout.
-- **Existing mitigations:** None found — no lockout, throttle, or CAPTCHA on the path.
-- **Recommendation:** Add per-account lockout with exponential backoff and per-IP throttling at the gateway.
-- **Regression test:** Assert the 6th failed attempt within the window returns 429 (fails today, passes after the lockout lands).
-- **Severity:** High
-- **Confidence:** High
-```
+A populated finding, to match the depth of each field: [references/finding-example.md](references/finding-example.md), read before writing the first one.
 
 Then these sections after the findings:
 
@@ -170,13 +140,6 @@ No coverage, no verdict. If a high-risk area couldn't actually be reviewed (no s
 
 Rate on impact and reachability, not the pattern alone: weigh exploitability, required access, data sensitivity, privilege gained, blast radius, and existing mitigations. CVSS may accompany the rating but doesn't replace business-risk judgment.
 
-## Anti-patterns (avoid in the remediation you specify)
-
-- Introducing new hardcoded secrets or logging secrets/PII.
-- Suggesting "add a comment" instead of removing or protecting the vulnerability.
-- Loosening a control to make something work: permissive CORS, a disabled TLS/certificate check, a relaxed CSP, or an auth bypass is never a fix and never enters a recommendation unprompted — name the blocked call and let the owner decide.
-- Claiming the entire application is "secure" after a single review; scope the review and recommend further steps.
-
 ## Red flags (escalate or block release)
 
 - Active injection (SQL, command, XSS) in production path.
@@ -200,3 +163,10 @@ Once someone else's fixes have landed and this audit is re-invoked against them,
 - If the project has a security policy, threat model, or checklist, align with it.
 - For dependency checks, use the project's CI or tooling (e.g. Dependabot, Snyk) and document how to run and act on results.
 - Anchor methodology to recognized standards where it strengthens a finding: OWASP WSTG and API Security Top 10 (web/API test IDs), MASTG (mobile), ASVS (verification levels), NIST SP 800-115 and PTES (process), MITRE ATT&CK (technique mapping), CIS Benchmarks (config baselines). Cite the specific item (e.g. `WSTG-ATHN-03`) beside the CWE to make a finding traceable and defensible.
+
+## When to Activate
+
+- User asks for "security review", "security audit", or "check for vulnerabilities"
+- Before a release or after adding auth, payments, or sensitive data handling
+- Reviewing new or changed endpoints, file handling, or configuration
+- After adding a new dependency or external integration

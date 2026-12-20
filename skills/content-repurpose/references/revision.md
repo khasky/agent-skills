@@ -76,5 +76,5 @@ Read the three side by side: the openers against each other, the closings agains
 
 - Not a loop until it feels right. Each pass has an exit condition and stops there.
 - Not a licence to keep rewriting anchors. An anchor is fixed in `anchors.md` and every form that carries it is rebuilt.
-- Not a substitute for the audit in `SKILL.md` Phase 9, which counts what these passes were supposed to have produced.
+- Not a substitute for the audit in `references/audit.md` (Phase 9), which counts what these passes were supposed to have produced.
 - Not four full rewrites. Pass 0 writes the text; passes 1 to 4 change what needs changing and leave the rest alone.

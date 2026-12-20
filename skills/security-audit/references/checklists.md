@@ -149,3 +149,17 @@ The workflow files are executable code holding repository credentials, and they 
 - Hand-rolled crypto — a custom cipher, padding, key-derivation, or signature scheme where a vetted library exists. CWE-1240.
 - No rotation path — keys or signing secrets with no key id and no way to re-encrypt, so compromise cannot be recovered from. CWE-320.
 - Disabled certificate validation — `rejectUnauthorized: false`, `verify=False`, `InsecureSkipVerify: true` outside an explicitly local-only path. CWE-295.
+
+## Reviewing a diff (PR mode)
+
+When the scope is a diff, triage by change type before reading line-by-line:
+
+| Change type | Primary risk | Look for |
+|---|---|---|
+| New endpoint/route | Missing auth/validation/rate-limit | auth check present, input validated, throttled |
+| DB query change | Injection, over-exposure | parameterized, no `SELECT *` leaking columns |
+| Auth/session logic | Privilege escalation, token misuse | token validation, no fail-open, scope checks |
+| File upload | Path traversal, RCE | MIME+size validation, stored outside web root |
+| New dependency | Supply chain / CVE | pinned, reputable, `npm audit` clean |
+| Env var / config | Hardcoded secret, fail-open default | not committed, no `or 'default'` |
+| CI workflow / lockfile / build script | Pipeline compromise | actions pinned by SHA, `permissions` scoped, no untrusted interpolation, lockfile diff reviewed |

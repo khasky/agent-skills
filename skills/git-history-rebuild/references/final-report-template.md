@@ -41,6 +41,10 @@ Verified:     ls-remote tip = <NEW_SHA>; status clean; N commits; lint pass; cha
               fresh clone re-checked against the backup — root tree hashes equal
 ```
 
+Every line of the `Decisions:` row is quoted from the user's gate-#1 answer. A run that cannot fill one in did not ask — say "not asked", never "untouched", because the two read the same to a reader and mean opposite things about who chose.
+
+The `Host record:` row is not a decision and not a failure — it is the part of the outcome the user cannot change, reported at the same volume as the parts they can.
+
 ## Manual residuals
 
 Manual residuals — say these plainly, they cannot be done by command:

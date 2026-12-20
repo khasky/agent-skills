@@ -1,6 +1,6 @@
 # Commit plan and signing
 
-Detail behind Phase 2 (signing), Phase 3 (source inventory) and Phase 4 (the commit-plan approval loop): read the matching section while running that phase.
+Detail behind Phase 2 (signing), Phase 3 (source analysis) and Phase 4 (the commit-plan approval loop): read the matching section while running that phase.
 
 ## Signing (Phase 2)
 
@@ -19,19 +19,41 @@ gh api user/ssh_signing_keys --jq '.[].title'  # keys the host will actually tru
 - A key the host does not know produces `Unverified` on every commit, which is worse than plain unsigned. For SSH signing the key must be registered as a *signing* key, not only as an authentication key — they are separate lists on GitHub, and the same public key in the wrong one silently yields `Unverified`. Confirm with `gh api user/ssh_signing_keys` before committing 30 objects.
 - Signing costs a passphrase prompt per commit unless the agent holds the key; load it before Phase 6 rather than answering 30 prompts.
 
-## Source inventory (Phase 3)
+## Source analysis (Phase 3)
+
+Under `--plan`, this phase narrows but does not disappear. The grouping is already decided, so steps 3 to 5 are not needed to *build* one — but step 1 is what proves the plan covers the tree that is actually here, and step 2 is what catches a plan written against a different revision. Run steps 1 and 2, skip the rest, and say in the report that the map was not rebuilt.
+
+1. Inventory. `git ls-files` is the authoritative list — the rebuild commits exactly these paths, nothing else:
 
    ```
    git ls-files | wc -l
    git ls-files | awk -F/ '{print $1"/"$2}' | sort | uniq -c | sort -rn
    ```
 
-## `--plan` coverage validation (Phase 4)
+2. Classify every path into: entry/bootstrap · build and tooling config · dependency manifests and lockfiles · generated or vendored · core domain modules · adapters and integrations · UI · assets, i18n and media · tests · CI/CD · docs · legal and community files. The per-ecosystem mapping (which files are which in Node, Rust, Go, Python, Java, PHP, Ruby, .NET, mobile, monorepos) is in `references/commit-splitting-patterns.md`.
 
+3. Order by dependency direction. Read the imports and order leaf modules before their consumers — a module lands in a commit *after* everything it imports. This single rule is what makes the log read as work rather than as an alphabetical dump.
+
+4. Find the real seams for anything that is not a plain `feat`: a guard clause with its own test, a workaround with a comment naming the platform bug, a cache or index added over an existing path, a formatting-only file. Those are honest `fix`, `perf`, `refactor` and `style` commits because the artifact is in the tree. Nothing else earns those types.
+
+5. Size the work. Lines per proposed group, so no commit is a 4000-line wall and none is a one-line orphan.
+
+Scale limit: above ~1500 tracked files or ~200k lines, analyze at directory level rather than per file, propose a coarse split, and say explicitly that the grouping is directory-derived rather than import-derived.
+
+## `--plan` validation (Phase 4)
+
+A plan file is an input, not an authority. It was written against a tree, and this run has to prove it is *this* tree. Parse it into rows of `#N`, subject, body, path set, then check all five before showing anything:
+
+1. Coverage against the real tree. Set-difference the plan's paths against `git ls-files`. Report both directions verbatim:
    ```bash
    comm -23 <(git ls-files | sort) <(plan_paths | sort)     # in the tree, not in the plan
    comm -13 <(git ls-files | sort) <(plan_paths | sort)     # in the plan, not in the tree
    ```
+   Either list non-empty is a stop. A path missing from the plan would never be committed; a path in the plan that does not exist means the plan predates the current tree, and every row after it is suspect. Offer the two honest options: regenerate the plan with `git-commit-plan` against this revision, or hand-patch the named rows and re-validate.
+2. No path assigned twice without a slice note. A duplicate assignment silently drops the earlier version.
+3. Order satisfies dependency direction. Read the imports (Phase 3, step 3) and check that no file lands before something it imports. A violation is not fatal — it is a warning that `--mode bisectable` will turn into a failed build at that commit — so name the row and let the user decide.
+4. Messages pass the repository's own rules. Feed every subject through the validator found in Phase 2 (`commitlint`, a `commit-msg` hook, a server-side pattern from step 11). A message the hook rejects is caught here, in a text file, not at commit 14 of the replay.
+5. The types are honest against this tree. A `fix:` row whose paths carry no fix, a `perf:` row with no such artifact — Phase 3's seam rule applies to a supplied plan exactly as it does to a generated one.
 
 Then present the parsed plan as the same table below, marked as *supplied*, and take the same approval. The user may still adjust or re-split; a re-split abandons the file and builds the plan here, which the report records.
 
@@ -61,3 +83,5 @@ Alongside the table, always show:
   - D. Coarse or fine — the same strategy at a different granularity (5–9 commits versus 20–40).
   - E. Changelog-first — grouped so the generated release notes read as a feature list, hidden types swept into setup commits.
   - F. Manual — the user supplies or edits the grouping directly; this skill only validates coverage and message format. A plan file passed with `--plan` is this strategy, already written down.
+
+`old-history.txt` is not decoration: the old subjects are the best available evidence of what actually happened, and strategy C in Phase 4 rebuilds directly from them.

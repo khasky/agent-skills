@@ -170,7 +170,7 @@ The table is a map, not a fence: any code point that clears the gate and means w
 
 Placement: at the end of a frame sentence that ends its paragraph, never between two sentences on one line, never inside an anchor, a heading, a list item or code, never two in one paragraph, never as a bullet, never in place of a word.
 
-The interview sets the count, the form sets the draw (`SKILL.md` Phase 1), and the family caps it: a family `references/registers.md` marks at `none` takes at most one per form, and one more in the long form. On the long form, at most one emoji per 400 characters of body.
+The interview sets the count, the form sets the draw (`references/interview.md`), and the family caps it: a family `references/registers.md` marks at `none` takes at most one per form, and one more in the long form. On the long form, at most one emoji per 400 characters of body.
 
 ## 9. Comparison language
 

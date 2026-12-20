@@ -38,4 +38,4 @@ This table is the working form of the "Human syntax" list in `false-positives.md
 
 ## Relation to the other checks
 
-`structure-pass.md` and the pattern catalogs hunt the generation trace before the rewrite; this file guards the editing trace after it; `SKILL.md` Anchor verification guards meaning across the two. Run all three; none substitutes for another.
+`structure-pass.md` and the pattern catalogs hunt the generation trace before the rewrite; this file guards the editing trace after it; `edit-pass.md` Anchor verification guards meaning across the two. Run all three; none substitutes for another.

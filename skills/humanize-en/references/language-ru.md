@@ -47,7 +47,7 @@ Under the same guard (only where the same edit removed filler, and the passage d
 
 ## 6 Rhythm
 
-The runs check in `SKILL.md` (three or more adjacent sentences of about the same length) applies unchanged and in any unit counted consistently; no Russian length figure is set, because none was measured. Russian sentences run longer than English on average, so never import an English word-count target.
+The runs check in `edit-pass.md` (three or more adjacent sentences of about the same length) applies unchanged and in any unit counted consistently; no Russian length figure is set, because none was measured. Russian sentences run longer than English on average, so never import an English word-count target.
 
 ## 7 Not signals in Russian
 

@@ -50,7 +50,7 @@ Each platform counts its own way, and the fit check uses the platform's way:
 - `bluesky` counts graphemes;
 - most others count characters, and several collapse or expand newlines differently. Measure the text the composer will actually hold, after the format conversion in `references/post-formatting.md`.
 
-The limits and how each platform counts are in that platform's `posting-<slug>.md` note where they were measured, and in the writing skill's `content-repurpose/references/forms.md` otherwise. A body that is already over the platform's own limit before anything is added is a defect in the form file, since each form is written to the lowest limit in its group. Report it in the scan as a question for the user; the Phase 7 rule about cutting whole paragraphs applies only when the user chooses to publish anyway.
+The limits and how each platform counts are in that platform's `posting-<slug>.md` note where they were measured, and in the writing skill's `content-repurpose/references/forms.md` otherwise. A body that is already over the platform's own limit before anything is added is a defect in the form file, since each form is written to the lowest limit in its group. Report it in the scan as a question for the user; the Phase 7 rule about cutting whole paragraphs (`references/composer-text.md`) applies only when the user chooses to publish anyway.
 
 ## 5. What is never touched
 

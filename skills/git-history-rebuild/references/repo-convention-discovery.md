@@ -2,6 +2,19 @@
 
 A rebuilt history that ignores the repo's own commit rules is worse than the history it replaced: it fails the hooks, breaks the release tooling, and reads as foreign to everyone who works there. Run this discovery before building the commit plan, and treat what it finds as binding.
 
+## What to collect (Phase 2)
+
+Defaults are for repos that have no opinion. Most have one, in more than one place. The matrix, the precedence and the message templates per convention follow below. In short, collect:
+
+- Stated rules — `CONTRIBUTING*`, `.github/CONTRIBUTING.md`, `README` contribution section, `docs/` development and release runbooks.
+- Enforced rules — `commitlint.config.*`, `.commitlintrc*`, `.husky/`, `core.hooksPath`, `.pre-commit-config.yaml`, `lefthook.yml`, `.gitlint`, `.gitmessage` (via `commit.template`), a PR-title lint or DCO check in `.github/workflows/`.
+- Release tooling that reads commits — `.versionrc*`, `release-please-config.json`, `.releaserc*`, `.changeset/`, `cliff.toml`. These decide which commit types reach the changelog, which is half of what makes the rebuilt log worth doing.
+- The old log itself (from the backup) — the strongest signal, because it is what the repo actually did:
+  ```
+  git -C <backup> log --format='%s' -200 | sort | uniq -c | sort -rn
+  ```
+  Infer: conventional (`type(scope): …`) versus sentence-case versus `[Area] …` versus a ticket prefix; the scope vocabulary already in use; typical subject length; whether bodies and trailers appear.
+
 ## Discovery matrix
 
 | Where to look | What it settles |

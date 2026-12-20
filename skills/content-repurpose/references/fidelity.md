@@ -19,7 +19,13 @@ Every check here compares against `source/`, the notes, or a count, never agains
 
 A number without its condition is not reusable. A `[D]` line combines grounded numbers and never invents a measurement. `local` is the default propagation; `core` is reserved for a fact that changes the reader's main decision; exact windows, alias and deprecation history, policy and jurisdiction wording are `long-only` or `omit-short`.
 
+Write `source-notes.md` with the evidence lines defined here: `[C#]` claims, `[N#]` numbers with their conditions, `[S#]` scope and hedges, `[Q#]` quotations, `[E#]` named entities, later `[V#]` verified facts, `[X#]` corrections and `[D#]` derivations, and `[A#]` author lines. An author line is a sentence the author turned well that carries a stance rather than a fact; it may be used in the long form and once more in one other form, never as the closing of two.
+
 ## 2. The module map
+
+Then the module map `[M#]`, which is what keeps the output recognisably the source. For a guide the modules are its real sections and paths, each with a role: `prerequisite` (what must exist before any path works: an account, a key, a runtime version, a plan tier), `primary-path` (at most 2), `secondary-path`, `decision-axis`, `caveat`, `troubleshooting`, `auxiliary-detail`. Each module records its portable takeaway (one sentence that survives in a short post), its medium details, its deep details, its representation in the source (prose, list, steps, code/config, table) and the evidence IDs behind it. For the other source types the modules follow the source's own sections, and the shapes in `references/authored-style.md` section 4. For a project whose repository was read in Phase 0, the modules are the project's own parts: what it is, what it contains, how it works, how it is installed and updated, how a user checks it works, and where it stops.
+
+Where the subject came from is context, never a module: the projects it learned from, the tools that inspired it, the competitors it answers. It gets one sentence in the long form's opening at most, and it stays out of the short form and every title, unless the source is itself a comparison.
 
 ```text
 [M1] <module name>
@@ -43,7 +49,11 @@ At most 2 `primary-path` modules. A `prerequisite` module exists only where the 
 
 Research may validate a claim, update a stale value, name or command, supply the current value a source-requested comparison needs, or settle a caveat that changes usability. It may not discover a new theme and make it the article, add a detailed policy regime to a source that gives a generic warning, add unrelated benchmarks, or build a framework from adjacent documentation. Long-form balance: source-origin facts at least twice the externally added ones, corrections of stale claims exempt. The repository of a `project/repository` source counts as source-origin, since Phase 0 read it as part of the source (`SKILL.md`), and its README, layout and contributing guide supply the long form's modules. A user who asked for more facts lifts the ratio for the forms they named (`SKILL.md` Phase 3), and nothing else: every added fact still substantiates the thesis or one of the source's own reasons, and the thesis stays the lead.
 
+The budget: verify what the source claims, correct what is stale, and add only the minimum external facts a source-requested comparison needs. Do not introduce a theme because official documentation contains it. The repository of a `project/repository` source is not external here: it was read as source in Phase 0, and the budget counts only what lies outside the project. A user who asked for more facts widens that budget for the forms they named: facts that substantiate the thesis and its existing reasons, found in the subject's own primary sources (its repository, its documentation, its history), each one a `[V#]` line like any other. They support the source's modules and never become a module or a lead of their own. A correction repairs the stale statement where it occurs: the correct name goes into every block silently, and the sentence explaining what changed appears once, in the long form. A correction that changes the reader's decision travels to every form that carries the decision, as one sentence.
+
 ## 5. Comparison peers
+
+When the source discusses price and names competing providers, resolve the comparison peers once, before any draft, by the rule below, and record each ratio as `[D#]` with one range per peer.
 
 Resolve once, before any draft, and lock for the run:
 

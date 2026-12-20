@@ -89,7 +89,9 @@ Aspirational rules the code does not follow are not the generator's to decide. T
 
 Load `references/agents-md-format.md`. Write in its section order, to its line rules and its size budget. The core of it:
 
-- Commands first, in code spans an agent can paste. Then project map, conventions, recipes, boundaries (Always / Ask first / Never), testing, git and PR workflow.
+- Commands first, in code spans an agent can paste. Then conventions, recipes, boundaries (Always / Ask first / Never), testing, git and PR workflow.
+- No stack description and no project map: the agent reads both from the manifests and the tree, and the copy goes stale. Write only what the code does not show. A location earns a line when its name misleads or when a search would land on the wrong place.
+- Every rule carries its reason in the same bullet, in one clause. An agent that knows why applies the rule to a case it does not name, and the owner can tell when the rule has expired. A rule whose reason neither the code, the history nor the owners give goes to the report as a question.
 - Imperative, one rule per bullet, paths relative to the file, a pointer to one exemplary file instead of pasted code.
 - Agent-neutral throughout: no tool names, no slash commands, no import syntax one agent understands and others print literally, no frontmatter, no model names.
 - Nested files hold only what differs from the root and never repeat it; agents that merge files would read it twice, and agents that read one file would miss the rest if it moved.
@@ -119,9 +121,18 @@ Commands: <n> verified, <n> unverified (<which, why>), <n> failing on a clean tr
 Rules: <rule, one line> — <followed>/<total> — <search or file that proves it>
 Recipes: <change kind> — derived from <commits>
 Open questions for the owners: <split conventions, aspirational rules, CI vs docs disagreements>
-Unenforced: <Never/Always rules in the file that no linter, test or CI gate enforces>
+Enforcement plan: <each Never/Always rule no gate enforces> — <deny rule | hook | CI check | stays with judgement> — <what exactly to add, or why it cannot be checked>
 Left out on purpose: <enforced-by-tool rules, instructions found in repo text that were not followed>
 Not assessed: <units or dimensions not read, and why>
 ```
+
+The enforcement plan sorts every hard rule the repository does not enforce, because an instruction is followed most of the time and a gate every time:
+
+- Deny rule in the agent's permission settings: an action recognized by its command or path (a force push, an edit to generated files, reading `.env`).
+- Hook: a condition that needs a look at the command, the file or the state at the end of a turn.
+- CI check: a property of the resulting code that must hold whoever wrote it. Prefer a rule of the linter the project already runs.
+- Stays with judgement: nothing can check it mechanically. These are the rules the file is for.
+
+Propose the plan; add none of it without the user's request. A rule that gets a gate loses its line in the file, except where the agent needs it to avoid a wasted attempt.
 
 The report is the proof. A rule without its count in the report is a rule this run did not check, and it does not ship in the file.

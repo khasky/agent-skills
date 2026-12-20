@@ -1,10 +1,29 @@
 # Pacing and timestamps
 
-Detail behind Phase 5: the flat-band problem, the earliest-date source table for an `anchored` span, and how the gaps are generated and verified. Read this while choosing timestamps.
+Detail behind Phase 5: the flat-band problem, the three questions, the earliest-date source table for an `anchored` span, and how the gaps are generated and verified. Read this while choosing timestamps.
 
 ## The flat-band problem
 
 A flat band of a few minutes produces near-identical gaps everywhere, with no gap wider than a coffee break. A real history mixes seconds with overnight breaks, so its widest gap is hours, not minutes, and its mean is dominated by the long pauses.
+
+Commits created in a loop share one timestamp to the second, which is the first thing that makes a rebuilt history unreadable as a sequence. A flat random band fixes only half of it: the metronome goes, and what is left is a distribution no real work has ever produced.
+
+Real work is bursty. A typo fix lands two seconds after the commit before it, then nothing happens until the next morning. A ladder whose widest gap is under six minutes across a whole project says "generated" more loudly than a shared timestamp does. Model sessions, not a band.
+
+## The three questions
+
+The same three arrive as arguments: `--span <duration|anchored>` sets the first. `anchored` instead starts the ladder at the repository's earliest evidenced activity, which can predate the history being replaced — the date is recovered in Phase 5, escalating to `git-history-salvage` when the current refs do not reach far enough. Any span longer than the measured one and not backed by such evidence is backdating and needs a stated reason (Phase 5).
+
+1. Span — how long the ladder covers, ending at "now". Offer all three, in this order, and say which evidence backs each:
+
+   - A. Measured (default) — the wall-clock span of the history being replaced (`last author date − first author date`, read from the backup made in Phase 1). The one thing about the timing that is not invented: it is how long the work in *this* history took.
+   - B. Anchored to the repository's earliest evidenced activity — the ladder starts at the first date the repository can be shown to have existed, which is often earlier than anything the backup reaches. Use it when the current history is not the repository's first: a history erased once before, a squash that collapsed months into one commit, an import. Recovering that date is step 1a below.
+   - C. Stated by the user — any duration. Longer than A or B without evidence is backdating; take it if the user asks, and record in the report that it was chosen rather than measured.
+
+   A repository with no history to measure has neither A nor B from git alone — B may still work from the host, and if both come back empty, ask for the span outright rather than picking one.
+
+2. Sessions — how many sittings the span is split into. Default `clamp(round(span ÷ 24 h), 1, 6)`, roughly one per day. Gaps inside a sitting are minutes; gaps between sittings are hours.
+3. How the gap is applied — *synthetic* (default: dates computed on a ladder, nothing waits) or *real* (the run sleeps between commits; only viable for a handful of commits at a short pace).
 
 ## Step 1a — recovering the earliest date for an `anchored` span
 

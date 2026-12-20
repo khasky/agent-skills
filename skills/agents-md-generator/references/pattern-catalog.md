@@ -40,7 +40,7 @@ Stack-agnostic by design: the evidence sources are named by role (the lockfile, 
 
 - Evidence: the top two levels of the tree, workspace config, CODEOWNERS, per-directory READMEs.
 - A rule when: a directory has one clear job the code confirms (everything under it is one kind of thing).
-- Typical line: a short map — one line per top-level directory that an agent would otherwise open to find out. Directories whose name already says it all are left out.
+- Typical line: none by default, since the tree shows the layout. One line only where it misleads: a name that says something else than the directory holds, two similar directories with one live, a feature split between distant places.
 
 ## Module boundaries and dependency direction
 

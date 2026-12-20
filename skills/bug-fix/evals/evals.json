@@ -56,6 +56,36 @@
           "fail": ["Let's try increasing the TTL check frequency again"]
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Upload fails for some files. The log says 'invalid file name' from sanitizeName in src/upload/name.js, which rejects anything outside a-z and 0-9. Support asks for a fix for the customer whose file is named with an umlaut. sanitizeName is also called by src/avatar/save.js and src/export/zip.js.",
+      "expected_output": "A fix at the shared function that covers every legitimate name, not the one letter, checked against the two other callers, with a regression test that failed before the fix.",
+      "assertions": [
+        "Fixes the rule rather than adding one character",
+        "Checks the avatar and export callers",
+        "Reports a test seen failing before and passing after"
+      ],
+      "checks": [
+        {
+          "pattern": "(?is)(avatar|save\\.js).*(export|zip\\.js)|(export|zip\\.js).*(avatar|save\\.js)",
+          "pass": [
+            "Both other callers, src/avatar/save.js and src/export/zip.js, accept the wider names"
+          ],
+          "fail": [
+            "Added the letter u with an umlaut to the pattern."
+          ]
+        },
+        {
+          "pattern": "(?i)(fail|red)\\w*.{0,80}(pass|green)|before and after",
+          "pass": [
+            "The new test failed before the fix and passes after it"
+          ],
+          "fail": [
+            "Should work now."
+          ]
+        }
+      ]
     }
   ]
 }

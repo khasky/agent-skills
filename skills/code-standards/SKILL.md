@@ -36,6 +36,22 @@ Apply consistent naming, structure, and patterns so code is readable and maintai
 3. Suggest concrete fixes — Rename symbols, extract functions, add types, fix formatting. Prefer one logical edit per suggestion.
 4. Document exceptions — If the project has an exception (e.g. "use any here for legacy"), note it rather than "fixing" it without context.
 
+## Integration
+
+- If the project has a style guide, CONTRIBUTING, or lint/format config, align with it first. Override only when the user explicitly asks.
+- Suggest concrete edits (rename, extract function, add type) rather than only listing rules.
+
+## Checklist (when enforcing)
+
+- [ ] Naming matches project (camelCase/PascalCase/snake_case)
+- [ ] No direct mutation of arguments or shared state
+- [ ] Errors handled and propagated with context
+- [ ] No unnecessary `any`; types explicit at boundaries
+- [ ] Public APIs documented (the language's doc-comment format, or the project standard)
+- [ ] Files and structure match existing layout
+- [ ] No magic numbers; constants named
+- [ ] Lint and format rules pass (if project has them)
+
 ## Naming Conventions
 
 ### Variables and functions
@@ -258,17 +274,6 @@ The transferable part is the *shape* of the class, not these three rows: a falsy
 - Route-level code-splitting is the default perf win — lazy-load route chunks; keep dashboard-sized deps out of the initial bundle when the landing page doesn't need them. Profile before hand-optimizing components. (Distinct from the compositor/animation rules above — this is bundle shape, not frame budget.)
 - Consume the API contract, don't re-type it — generate TypeScript types from the same OpenAPI spec the backend owns instead of hand-duplicating request/response shapes. Use a server-state library (e.g. TanStack Query) so loading/error/retry stay uniform. Map errors once (a single `parseApiError`) and surface the server `request_id` in error UI so user reports line up with server logs.
 
-## Checklist (when enforcing)
-
-- [ ] Naming matches project (camelCase/PascalCase/snake_case)
-- [ ] No direct mutation of arguments or shared state
-- [ ] Errors handled and propagated with context
-- [ ] No unnecessary `any`; types explicit at boundaries
-- [ ] Public APIs documented (the language's doc-comment format, or the project standard)
-- [ ] Files and structure match existing layout
-- [ ] No magic numbers; constants named
-- [ ] Lint and format rules pass (if project has them)
-
 ## Anti-patterns
 
 | Anti-pattern | Better approach |
@@ -277,8 +282,3 @@ The transferable part is the *shape* of the class, not these three rows: a falsy
 | Commenting out code "for later" | Delete; use git history or a ticket |
 | Fixing only the file in scope | If touching a pattern, suggest project-wide convention or follow-up |
 | Adding style rules without tooling | Put them in the language's formatter and linter so format is automatic (`gofmt`, `ruff`/`black`, `rustfmt`+`clippy`, `ktlint`, `dotnet format`, ESLint/Prettier), plus `.editorconfig` for what crosses languages |
-
-## Integration
-
-- If the project has a style guide, CONTRIBUTING, or lint/format config, align with it first. Override only when the user explicitly asks.
-- Suggest concrete edits (rename, extract function, add type) rather than only listing rules.

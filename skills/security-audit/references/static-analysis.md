@@ -87,3 +87,11 @@ jq -s '{version:"2.1.0", "$schema":.[0]["$schema"], runs:(map(.runs)|add)}' raw/
 ```
 
 Then triage every merged hit through `verification.md` — the SARIF is the input to the audit, not the audit.
+
+## Reading the output, rule by rule
+
+- Cite the real rule ID and its CWE (`python.flask.security.injection.sql-injection-with-format-string` → CWE-89), never a paraphrase — a reader must be able to re-run the exact rule.
+- When a confirmed class has no rule, write one. A rule ships with two fixtures: the vulnerable snippet it must match and the fixed snippet it must not. A rule with no failing fixture has never been proven to fire; a rule with no passing fixture will flag the fix.
+- Port a rule before re-deriving it — the same class in a second language is usually the same rule with different syntax, and the fixture pair carries over.
+- SARIF is the interchange format when the output has to reach CI, a code-scanning tab, or another tool. Emit it there; keep the human report separate — a SARIF dump is not an audit report.
+- Every suppression carries a reason and an expiry (`# nosec B608 — table name is an enum, not input; revisit <YYYY-QN>`). A bare `.semgrepignore` line, `# noqa`, or baseline file that nobody can date is how a real finding gets inherited as "already triaged".
