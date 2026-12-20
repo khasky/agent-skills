@@ -36,6 +36,15 @@ A line is fully visible for at least half a second plus 0.3 seconds a word, coun
 - **Bounce** suits an object with weight, once. Never text, and never opacity or color.
 - **Contrast of speed** is the rhythm: a fast stretch, then a pause of half a second before the thing that matters.
 
+## Moving in a 3D scene
+
+- **Things obey weight.** They fall faster and faster and settle with one small bounce, slide out with a turn, and what rested on them drops into the gap. Landing, sinking and toppling tell more than fading.
+- **The camera moves for a reason,** and at most once a beat: near for a detail, back for the whole, across to the other side. It eases at both ends and takes about a second. Between moves it may drift by a degree or two, slow enough that labels read as still.
+- **Each beat has a calculated framing,** and the camera travels between framings. While it travels, nothing that must be read appears.
+- **Reveal by opening.** A lid sinks, a case shuts around a message, a block rises under what stood on thin shelves. The reveal shows the claim, where a fade only shows the next item.
+- **The headline does not ride with the camera.** It stays on the page, in a place the objects never cross, unless something flies past in front of nothing to read.
+- Glows, sparks, dust and lens effects are left out until the plain scene works, and then usually are not missed.
+
 ## Joins
 
 The frame at the end of one beat is the beginning of the next. In order of preference:

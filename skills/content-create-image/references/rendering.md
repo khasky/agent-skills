@@ -17,6 +17,7 @@ The browser renders any layout it can display. A converter that turns markup int
 - Columns and rows follow the number of items in the data, never a number typed separately.
 - Lay out with flex and grid and let text take its own height. Absolute coordinates are for drawn figures, where they belong in one SVG with its own coordinate system. A line that connects two boxes ends at their measured edges.
 - Code keeps its own spacing, its line breaks are placed by hand, and its special characters are escaped. Ligatures are off, because a merged pair of characters is not what the reader has to type.
+- A 3D scene exposes when it is drawn, and the capture waits for that as it waits for the fonts. The still may be the film's last frame, when the film ends on the whole scene.
 - Anything random is seeded, so a second render gives the same picture.
 
 ## Capturing

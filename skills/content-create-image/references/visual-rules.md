@@ -23,7 +23,7 @@ Nothing goes under the last row. When the text does not fit at these sizes, ther
 
 ## Color
 
-- One ground, one ink, one accent, and at most one more when the content has a second state. The accent means one thing in the whole picture.
+- On a flat page: one ground, one ink, one accent, and at most one more when the content has a second state. The accent means one thing in the whole picture. A 3D scene has more colors, by `scene-3d.md`, and the same rule of meaning.
 - Body text reaches a contrast of 4.5:1 against what is actually behind it, large type 3:1.
 - State is never carried by color alone: add shape, fill, position or a word.
 - Black and white are tinted toward the palette on purpose or left pure on purpose, and neither is a default.
@@ -37,6 +37,12 @@ Nothing goes under the last row. When the text does not fit at these sizes, ther
 - Things that belong together stand closer than things that do not. Spacing does this before lines and boxes are needed.
 - Items in a row share a baseline or an edge. Measure it, because near-alignment reads as a mistake.
 - Every line, box, number and label carries information. Remove it in thought: if nothing is lost, remove it in the file.
+
+## Dry is a fault too
+
+A correct picture that nobody stops for has failed as surely as a broken one. Outlined boxes holding words, flat bands of color, and a list set large are a document, not a picture. Before finishing, name the one thing in it that a stranger would describe to somebody else: an object, a scene, a contrast of size or material. If the answer is a piece of text, the figure is not there yet.
+
+Pictures published near each other share the craft and differ in ground color, objects and arrangement. Look at the previous one when it is in reach.
 
 ## Looks that read as generated
 

@@ -23,6 +23,7 @@ What is already installed wins over what is nicer. Read the installed version's 
 - Each property of an element has one owner. Two animations writing the same transform fight, and the winner depends on the order of seeking.
 - With an animation library, start and end values are both stated, because a start value read from the page is whatever the last seek left there.
 - Embedded video or canvas is sought to the same time and waited for, or it is left out.
+- A 3D scene sets every position, turn, size, visibility and label from the time, draws once, and only then returns. The drawing buffer is kept, so the capture does not photograph an empty canvas. No physics engine: falls and bounces are curves of time.
 
 For preview, a small loop may call the same function from a real clock. It is off during capture, and no play button, scrubber or timecode is part of the frame.
 
@@ -46,7 +47,7 @@ With no sound, the file has no audio stream, unless a target platform is known t
 
 ## Checks on the page
 
-- Draw a time, draw a much later one, return to the first: both pictures of the first are identical, byte for byte or within encoder noise. Do this for one moment in every beat. It catches nearly every broken film before the render.
+- Draw a time, draw a much later one, return to the first: both pictures of the first are identical. A graphics card may differ from itself in scattered pixels: draw the same second twice in a row to learn its noise, and accept no more than that. On a flat page the two match byte for byte. Do this for one moment in every beat. It catches nearly every broken film before the render.
 - At the fullest moment of each beat, measure as for a still: boxes inside the frame, no overlapping texts, type above the floor, every glyph present.
 - For each line, the time between landing and leaving is at least its reading time.
 

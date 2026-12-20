@@ -18,6 +18,8 @@ The shape of the content picks the figure. Find the row whose first column descr
 
 Two rows fit: take the one that shows the mechanism over the one that names it. None fit: the sentence is still a topic, so go back and write the claim.
 
+The figure is the logic, and the look comes after it: in the default look, the field, the stack, the path or the pair is built from solid objects by `scene-3d.md`. Bars, lines and long code stay flat.
+
 ## How each one fails
 
 **Split field.** Two equal columns of bullets is a table wearing a costume. The sides should differ in form (open and shut, outlined and solid, lit and dark) so the split reads before a word does. Unequal amounts are drawn unequal only when the source gives the amounts; otherwise the sizes say nothing and should look like they say nothing.

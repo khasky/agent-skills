@@ -1,11 +1,11 @@
 ---
 name: content-create-video
-description: "Creates a short motion video for a post or article from its text, built in HTML, CSS and JavaScript and rendered frame by frame to MP4, wide and vertical. Use when asked to make or animate a video, reel, short or explainer clip for a post."
+description: "Creates a short motion video for a post or article from its text, built in code as a 3D scene or a flat page and rendered frame by frame to MP4, wide and vertical. Use when asked to make or animate a video, reel, short or explainer clip for a post."
 license: MIT
-compatibility: "Requires a Chromium-based browser the agent can run headless, and ffmpeg. No video-generation service is called; music is generated only by a provider the user picks."
+compatibility: "Requires a Chromium-based browser the agent can run headless, and ffmpeg; the 3D look also uses Three.js in a temporary folder. No video-generation service is called; music is generated only by a provider the user picks."
 metadata:
   author: Khasky
-  tags: "content, video, social-media, html, animation, motion-graphics"
+  tags: "content, video, social-media, html, 3d, animation, motion-graphics"
   documentation: "https://github.com/khasky/agent-skills/tree/main/skills/content-create-video"
 ---
 
@@ -20,6 +20,7 @@ Bundled files (load on demand):
 - `references/story-and-motion.md` - the beats, reading time, how things move, how one shot becomes the next, and what makes motion read as generated. Read it before the storyboard.
 - `references/frame-rendering.md` - which engine, the rule every frame obeys, capture, encoding, and the checks on the file. Read it before building.
 - `references/sound.md` - effects, the choice of a music provider, the mix and its checks. Read it only when the film gets sound.
+- `content-create-image/references/scene-3d.md` - the default look: objects, light, materials, labels, the camera. Read it before the storyboard. With that file absent, build the flat film.
 - `content-create-image/references/visual-rules.md` - type sizes, color, composition and the default looks. A frame of film is a picture first. With that file absent, hold every line the viewer must read to at least 2.6% of the width in a wide frame and 3.4% in a tall one, and keep one ground, one ink and one accent.
 
 ## Boundaries
@@ -52,7 +53,7 @@ Default length is 12 to 25 seconds. The shortest verified video limit among the 
 
 3. **Collect the facts the film will show**, each with its place in the source, copied character for character. Nothing is added for the sake of a beat: no number, no interface line, no result the source does not hold. A fact that changes over time is checked against its primary page when the network is there, and is named as unchecked when it is not.
 
-4. **Write the storyboard**, three to six beats, by `references/story-and-motion.md`: for each, what the viewer comes to believe, what is on screen, what moves, the words, the seconds, and how it becomes the next. Add up the seconds and check every line against its reading time here, where it costs nothing.
+4. **Write the storyboard**, three to six beats, by `references/story-and-motion.md`: for each, what the viewer comes to believe, what is on screen, what moves, the words, the seconds, where the camera stands, and how it becomes the next. The default is one lit 3D scene that the camera and the objects move through, not a new screen for every beat. Add up the seconds and check every line against its reading time here, where it costs nothing.
 
 5. **Build the still frames first.** One frame per beat, at its fullest moment, in both shapes. Render them, look at them, and fix them as pictures. Motion does not repair a weak frame, and this is the last cheap moment to change one.
 

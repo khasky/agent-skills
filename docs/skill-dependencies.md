@@ -8,7 +8,7 @@ Some skills read a reference file that ships with another skill instead of keepi
 | code-standards | `humanize-en/references/lexicon.md` |
 | content-campaign | `content-publisher/references/browser-interaction.md`, `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
 | content-create-image | `content-campaign/references/platforms.md` |
-| content-create-video | `content-create-image/references/visual-rules.md` |
+| content-create-video | `content-create-image/references/visual-rules.md`, `content-create-image/references/scene-3d.md` |
 | content-image-adapter | `content-campaign/references/platforms.md` |
 | content-publisher | `content-campaign/references/platforms.md`, `content-repurpose/references/authored-style.md`, `content-repurpose/references/forms.md` |
 | content-repurpose | `content-campaign/references/platforms.md`, `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |

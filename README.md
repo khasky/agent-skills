@@ -179,8 +179,8 @@ All audits are read-only and end in a SHIP / FIX / BLOCK verdict where they gate
 | [content-voice](skills/content-voice) | Builds a reusable profile of the user's own writing voice from their posts, files, samples or an interview |
 | [content-campaign](skills/content-campaign) | Plans a scheduled batch of platform-fit posts about a product, every claim traced to evidence |
 | [content-repurpose](skills/content-repurpose) | Turns one text into three posts covering every platform: a long read, a regular and a short post |
-| [content-create-image](skills/content-create-image) | Draws a picture for a post from its text in HTML, CSS and SVG: cover, diagram, comparison, code card, chart or carousel, as PNG |
-| [content-create-video](skills/content-create-video) | Makes a short motion video for a post from its text in HTML, CSS and JavaScript, rendered frame by frame to wide and vertical MP4, with optional effects or music |
+| [content-create-image](skills/content-create-image) | Draws a picture for a post from its text as a 3D scene or a flat page: cover, diagram, comparison, code card, chart or carousel, as PNG |
+| [content-create-video](skills/content-create-video) | Makes a short motion video for a post from its text as a 3D scene or a flat page, rendered frame by frame to wide and vertical MP4, with optional effects or music |
 | [content-image-adapter](skills/content-image-adapter) | Adapts one image into a horizontal 16:9 and a vertical 9:16 version for social platforms |
 | [content-publisher](skills/content-publisher) | Publishes a post batch to the user's own accounts through their live browser, with dedup and scheduling |
 

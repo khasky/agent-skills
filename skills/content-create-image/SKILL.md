@@ -1,23 +1,24 @@
 ---
 name: content-create-image
-description: "Creates a picture for a post or article from its text: cover, diagram, comparison, code card, chart or carousel, drawn in HTML, CSS and SVG and rendered to PNG. Use when asked to make, draw or design an image for a post."
+description: "Creates a picture for a post or article from its text: cover, diagram, comparison, code card, chart or carousel, built in code as a 3D scene or a flat page and rendered to PNG. Use when asked to make, draw or design an image for a post."
 license: MIT
-compatibility: "Requires a Chromium-based browser the agent can run headless. No image-generation service is called."
+compatibility: "Requires a Chromium-based browser the agent can run headless; the 3D look also uses Three.js in a temporary folder. No image-generation service is called."
 metadata:
   author: Khasky
-  tags: "content, images, social-media, html, svg, infographic, diagram"
+  tags: "content, images, social-media, html, svg, 3d, infographic, diagram"
   documentation: "https://github.com/khasky/agent-skills/tree/main/skills/content-create-image"
 ---
 
 # Content Create Image
 
-A picture that says the post's one point to someone who has not opened the post. It is built as a web page, because a page has real text, exact geometry and sharp code, and then photographed at the pixel size the feed needs.
+A picture that says the post's one point to someone who has not opened the post. It is built as a web page, because a page has real text, exact geometry, sharp code and room for a lit 3D scene, and then photographed at the pixel size the feed needs.
 
 Text in the picture is typed, never generated, so a command, a name or a number is spelled the way the post spells it. What a page cannot draw well - a photograph, a painted scene, a person - is outside this skill: say so, and offer the figure that carries the same point.
 
 Bundled files (load on demand):
 
 - `references/figures.md` - which figure fits which content, and how each one fails. Read it before choosing the figure.
+- `references/scene-3d.md` - the default look: turning the claim into objects, light, materials, labels and the camera. Read it before deciding the look.
 - `references/visual-rules.md` - type sizes that survive a phone, color, composition, and the default looks that make a picture read as generated. Read it before writing the page. `content-create-video` reads the same file.
 - `references/rendering.md` - building the page so it renders the same twice, the two frames, and the checks on the result. Read it before the first render.
 
@@ -54,7 +55,7 @@ A name already taken is reported before anything is written. Nothing existing is
 
 4. **Choose the figure** by `references/figures.md`. The test: cover the headline, and the drawing alone must still say something about the subject. A title over a gradient, or a row of cards that each hold an icon and a phrase, does not pass.
 
-5. **Decide the look in four lines before any markup:** the ground and two or three colors as values, the typefaces and their roles, the arrangement of each frame, and the one element that gets the weight. Take them from the subject's own world (its interface, its material, its notation) or from the user's brand when they have one. Compare the four lines with the default looks in `references/visual-rules.md`; a match nobody asked for is changed now, when it costs a line.
+5. **Decide the look in four lines before any markup.** The default is a 3D scene by `references/scene-3d.md`: name the objects and the physical fact that carries the claim. Flat is for the cases that file lists, or when the user asks. The four lines: the ground and two or three colors as values, the typefaces and their roles, the arrangement of each frame, and the one element that gets the weight. Take them from the subject's own world (its interface, its material, its notation) or from the user's brand when they have one. Compare the four lines with the default looks in `references/visual-rules.md`; a match nobody asked for is changed now, when it costs a line.
 
 6. **Build the page and render both frames** by `references/rendering.md`.
 
