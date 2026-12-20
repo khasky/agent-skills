@@ -15,7 +15,7 @@
   { "query": "check whether docs/architecture.md still matches how the plugin system actually works", "should_trigger": false, "belongs_to": "architecture-audit", "split": "train" },
   { "query": "What's the difference between a DELETE and a CONDENSE verdict for a comment anyway?", "should_trigger": false, "split": "train" },
   { "query": "rename just this one variable d to daysSinceLastLogin in utils/date.ts, don't touch anything else", "should_trigger": false, "split": "train" },
-  { "query": "This design doc in docs/rfc-042.md is bloated and full of vague filler - line-edit it into something publication-ready.", "should_trigger": false, "belongs_to": "document-style", "split": "validation" },
+  { "query": "This design doc in docs/rfc-042.md is bloated and full of vague filler - line-edit it into something publication-ready.", "should_trigger": false, "belongs_to": "document-edit", "split": "validation" },
   { "query": "Before we merge PR #218, review it for bugs and security issues.", "should_trigger": false, "belongs_to": "code-review", "split": "validation" },
   { "query": "quick question: does the comment pass ever touch tests, or just regular code?", "should_trigger": false, "split": "validation" },
   { "query": "Delete this one leftover console.log in src/index.ts, that's it.", "should_trigger": false, "split": "validation" }

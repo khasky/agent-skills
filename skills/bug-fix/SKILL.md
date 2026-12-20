@@ -55,7 +55,7 @@ Before attempting any fix:
 
 3. Check recent changes
    - What changed that could cause this? Git diff, recent commits, new dependencies, config or env changes.
-   - Check whether this bug was fixed before: fix commits touching the same files or symbol (`git log -p -- <file>`, `git log -S <symbol>`) and closed tickets with the same symptom. A symptom that came back means the earlier fix treated a symptom; say so in the report, read what that fix changed, and route the "why does it keep happening" question to root-cause rather than answering it inside this fix.
+   - Check whether this bug was fixed before: fix commits touching the same files or symbol (`git log -p -- <file>`, `git log -S <symbol>`) and closed tickets with the same symptom. A symptom that came back means the earlier fix treated a symptom; say so in the report, read what that fix changed, and route the "why does it keep happening" question to root-cause-analyze rather than answering it inside this fix.
 
 4. Multi-component systems
    - When the system has multiple layers (e.g. CI → build → API → DB), add diagnostic instrumentation at each boundary: log what enters and exits, verify config and state. Run once to see where it breaks, then focus on that component.
@@ -167,7 +167,7 @@ Environment:     [exact versions where reproduced: runtime, OS, key deps, config
 Root cause:      [one sentence]
 Fix:             [what changed and where]
 Evidence:        [the passing run: command + result]
-Regression test: [test that fails without the fix, passes with it — design it by calling the Skill tool with "test-writing"]
+Regression test: [test that fails without the fix, passes with it — design it by calling the Skill tool with "test-write"]
 Status:          DONE | DONE_WITH_CONCERNS (name them) | BLOCKED (on what)
 Source:          executed now | supplied | mixed
 ```

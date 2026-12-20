@@ -88,7 +88,7 @@
   {
     "query": "add characterization tests around the pricing module before someone refactors it",
     "should_trigger": false,
-    "belongs_to": "test-writing",
+    "belongs_to": "test-write",
     "split": "train"
   },
   {

@@ -15,7 +15,7 @@ Shape an HTTP API so its consumers can build against it for years without a brea
 ## When to Activate
 
 - "Design the API for X", "review this API design / OpenAPI spec", "how should we version / paginate / handle retries".
-- A design doc needs its API section made concrete (design-doc hands off here).
+- A design doc needs its API section made concrete (design-doc-write hands off here).
 - A new endpoint is being added to an existing API and must match its conventions.
 
 Do not activate to define the error envelope's fields or retry classification (error-standards owns that contract) or to audit implemented handlers for vulnerabilities (security-audit).

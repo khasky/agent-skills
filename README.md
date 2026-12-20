@@ -80,8 +80,8 @@ The same two commands settle any other agent whose own command has a skill's nam
 | Skill | What it does |
 | --- | --- |
 | [code-review](skills/code-review) | Reviews diffs and PRs for correctness, security, and team standards |
-| [code-review-feedback](skills/code-review-feedback) | Responds to review feedback: verify before implementing, clarify, push back with reasoning |
-| [code-review-jury](skills/code-review-jury) | Second opinion: blind reviewers on different models, a judge that cross-examines them and returns one verdict |
+| [code-review-respond](skills/code-review-respond) | Responds to review feedback: verify before implementing, clarify, push back with reasoning |
+| [code-jury-review](skills/code-jury-review) | Second opinion: blind reviewers on different models, a judge that cross-examines them and returns one verdict |
 
 ### Code quality and refactoring
 
@@ -95,24 +95,25 @@ The same two commands settle any other agent whose own command has a skill's nam
 
 | Skill | What it does |
 | --- | --- |
-| [test-writing](skills/test-writing) | Designs and writes tests that catch real regressions, every test proven able to fail |
+| [test-write](skills/test-write) | Designs and writes tests that catch real regressions, every test proven able to fail |
 | [regression-sweep](skills/regression-sweep) | Read-only verification sweep against a recorded baseline: typecheck, lint, tests, wire contracts, deploy drift |
-| [test-gap-audit](skills/test-gap-audit) | Read-only audit of missing, weak, stale or mis-scoped tests, ranked P0–P3, with a worklist for test-writing |
+| [test-gap-audit](skills/test-gap-audit) | Read-only audit of missing, weak, stale or mis-scoped tests, ranked P0–P3, with a worklist for test-write |
 
 ### Design and planning
 
 | Skill | What it does |
 | --- | --- |
-| [design-doc](skills/design-doc) | Design docs and ADRs: requirements first, real alternatives, a grounded recommendation, non-goals and rollout |
+| [design-doc-write](skills/design-doc-write) | Design docs and ADRs: requirements first, real alternatives, a grounded recommendation, non-goals and rollout |
 | [api-design](skills/api-design) | Designs or reviews HTTP API shape before code: resources, versioning, pagination, idempotency |
 | [plan-simplify](skills/plan-simplify) | Simplifies a written plan against the code it changes: over-engineering, redundant guards, contradictions, as ranked cuts |
 
-### Understanding a codebase
+### Understanding code and concepts
 
 | Skill | What it does |
 | --- | --- |
-| [code-explainer](skills/code-explainer) | Explains how a codebase works as one illustrated page: purpose, stack, structure, main flow, where to start reading, every claim cited |
-| [code-docs](skills/code-docs) | Generates a full technical documentation set along the dependency graph: architecture, per-module and API reference, flows, operations, how-to guides |
+| [code-explain](skills/code-explain) | Explains how a codebase works as one illustrated page: purpose, stack, structure, main flow, where to start reading, every claim cited |
+| [code-docs-write](skills/code-docs-write) | Generates a full technical documentation set along the dependency graph: architecture, per-module and API reference, flows, operations, how-to guides |
+| [concept-explain](skills/concept-explain) | Explains how a machine, algorithm, protocol or natural process works as one interactive offline page: a figure driven by a tested model, controls, guided steps, cited sources |
 
 ### Debugging and reliability
 
@@ -120,7 +121,7 @@ The same two commands settle any other agent whose own command has a skill's nam
 | --- | --- |
 | [bug-fix](skills/bug-fix) | Reproduce → isolate root cause → fix → verify; no random edits |
 | [performance-optimize](skills/performance-optimize) | Makes code measurably faster: Amdahl-ranked targets, fast proxy benchmarks checked by rank correlation, every gain confirmed on the full benchmark |
-| [root-cause](skills/root-cause) | Root-cause analysis for incidents and process problems with no failing test: 5 Whys, fishbone, PDCA, A3 |
+| [root-cause-analyze](skills/root-cause-analyze) | Root-cause analysis for incidents and process problems with no failing test: 5 Whys, fishbone, PDCA, A3 |
 | [error-standards](skills/error-standards) | Consistent error handling, retries, and user-facing messages |
 | [logging-standards](skills/logging-standards) | Structured logging, levels, and PII handling |
 
@@ -158,16 +159,16 @@ All audits are read-only and end in a SHIP / FIX / BLOCK verdict where they gate
 
 | Skill | What it does |
 | --- | --- |
-| [agents-md-generator](skills/agents-md-generator) | Writes an agent-agnostic `AGENTS.md` from the codebase's real commands, conventions and boundaries, with counted evidence |
+| [agents-md-write](skills/agents-md-write) | Writes an agent-agnostic `AGENTS.md` from the codebase's real commands, conventions and boundaries, with counted evidence |
 | [skills-purge](skills/skills-purge) | Removes installed skills from every agent on the machine behind a keep list, an archive and a confirmation gate |
 
 ### Writing and text
 
 | Skill | What it does |
 | --- | --- |
-| [copywriting](skills/copywriting) | Short product copy: headlines, descriptions, buttons, empty states, error messages, subject lines, CTAs |
+| [copy-write](skills/copy-write) | Short product copy: headlines, descriptions, buttons, empty states, error messages, subject lines, CTAs |
 | [humanize-en](skills/humanize-en) | Removes signs of AI generation from English text: cliches, filler, sycophancy, fake sources, chatbot markers |
-| [document-style](skills/document-style) | Line-edits Markdown into clear, specific, publication-ready prose |
+| [document-edit](skills/document-edit) | Line-edits Markdown into clear, specific, publication-ready prose |
 | [grammar-check](skills/grammar-check) | Advisory copy-edit: grammar, logic, and flow issues as suggestions, without rewriting |
 | [translate-ru-en](skills/translate-ru-en) | Russian → English translation that preserves structure, formatting, and the author's voice |
 | [style-mimic](skills/style-mimic) | Learns a website's writing style into a reusable style guide, then rewrites documents in that voice |
@@ -176,13 +177,13 @@ All audits are read-only and end in a SHIP / FIX / BLOCK verdict where they gate
 
 | Skill | What it does |
 | --- | --- |
-| [content-voice](skills/content-voice) | Builds a reusable profile of the user's own writing voice from their posts, files, samples or an interview |
-| [content-campaign](skills/content-campaign) | Plans a scheduled batch of platform-fit posts about a product, every claim traced to evidence |
+| [content-voice-learn](skills/content-voice-learn) | Builds a reusable profile of the user's own writing voice from their posts, files, samples or an interview |
+| [content-campaign-plan](skills/content-campaign-plan) | Plans a scheduled batch of platform-fit posts about a product, every claim traced to evidence |
 | [content-repurpose](skills/content-repurpose) | Turns one text into three posts covering every platform: a long read, a regular and a short post |
-| [content-create-image](skills/content-create-image) | Draws a picture for a post from its text as a 3D scene or a flat page: cover, diagram, comparison, code card, chart or carousel, as PNG |
-| [content-create-video](skills/content-create-video) | Makes a short motion video for a post from its text as a 3D scene or a flat page, rendered frame by frame to wide and vertical MP4, with optional effects or music |
-| [content-image-adapter](skills/content-image-adapter) | Adapts one image into a horizontal 16:9 and a vertical 9:16 version for social platforms |
-| [content-publisher](skills/content-publisher) | Publishes a post batch to the user's own accounts through their live browser, with dedup and scheduling |
+| [content-image-create](skills/content-image-create) | Draws a picture for a post from its text as a 3D scene or a flat page: cover, diagram, comparison, code card, chart or carousel, as PNG |
+| [content-video-create](skills/content-video-create) | Makes a short motion video for a post from its text as a 3D scene or a flat page, rendered frame by frame to wide and vertical MP4, with optional effects or music |
+| [content-image-adapt](skills/content-image-adapt) | Adapts one image into a horizontal 16:9 and a vertical 9:16 version for social platforms |
+| [content-publish](skills/content-publish) | Publishes a post batch to the user's own accounts through their live browser, with dedup and scheduling |
 
 ## Usage
 
@@ -193,15 +194,15 @@ Skills trigger on intent, so plain requests work. Naming a skill makes the choic
 - "Audit this repo with **leak-audit** before we open-source it."
 - "**humanize-en**: remove the AI voice from this draft."
 
-They also chain: implement → **code-cleanup** → **code-review** before merge. Or: **content-campaign** → review the drafts → **content-publisher**.
+They also chain: implement → **code-cleanup** → **code-review** before merge. Or: **content-campaign-plan** → review the drafts → **content-publish**.
 
 ## Command-only skills
 
 Some skills never start on a matching request and run only when you name them. Each one changes something a wrong guess cannot take back, or costs far more than the request that would have set it off:
 
-- **Rewrites a published history or posts to live accounts**: **git-history-reset**, **git-history-rebuild**, **git-author-rewrite**, **content-publisher**.
+- **Rewrites a published history or posts to live accounts**: **git-history-reset**, **git-history-rebuild**, **git-author-rewrite**, **content-publish**.
 - **Deletes, probes or edits widely**: **skills-purge**, **pentest**, **dependency-upgrade**, **code-cleanup**.
-- **Long or many-session runs**: **performance-optimize**, **code-review-jury**, **code-docs**, **git-commit-plan**, **content-campaign**, **style-mimic**.
+- **Long or many-session runs**: **performance-optimize**, **code-jury-review**, **code-docs-write**, **git-commit-plan**, **content-campaign-plan**, **style-mimic**.
 
 In Claude Code these carry `disable-model-invocation: true`: type `/agent-skills:<skill>` after a plugin install, `/<skill>` after a manual install. A skill that needs one of them says so and leaves the run to you. The field is Claude Code's, not part of the Agent Skills specification, so an agent that does not read it still matches these skills by description; there the confirmation gates inside each skill are what holds.
 

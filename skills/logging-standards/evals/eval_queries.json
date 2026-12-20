@@ -11,11 +11,11 @@
   { "query": "add request_id and trace_id so we can correlate a failure across three services", "should_trigger": true, "split": "validation" },
   { "query": "decide whether a payment timeout should retry automatically or fail immediately back to the client", "should_trigger": false, "belongs_to": "error-standards", "split": "train" },
   { "query": "design a single error response envelope for our API", "should_trigger": false, "belongs_to": "error-standards", "split": "train" },
-  { "query": "find out why last night's outage happened, we genuinely don't know the cause yet", "should_trigger": false, "belongs_to": "root-cause", "split": "train" },
+  { "query": "find out why last night's outage happened, we genuinely don't know the cause yet", "should_trigger": false, "belongs_to": "root-cause-analyze", "split": "train" },
   { "query": "scan the codebase for any hardcoded API keys or credentials committed to the repo", "should_trigger": false, "belongs_to": "security-audit", "split": "train" },
   { "query": "what's the difference between INFO and DEBUG level conceptually", "should_trigger": false, "split": "train" },
   { "query": "rename the logger import from 'log' to 'logger' in server.js", "should_trigger": false, "split": "train" },
-  { "query": "figure out why the same queue incident has been repeating for the third month in a row", "should_trigger": false, "belongs_to": "root-cause", "split": "validation" },
+  { "query": "figure out why the same queue incident has been repeating for the third month in a row", "should_trigger": false, "belongs_to": "root-cause-analyze", "split": "validation" },
   { "query": "check our auth middleware for privilege escalation bugs", "should_trigger": false, "belongs_to": "security-audit", "split": "validation" },
   { "query": "how many days are logs usually retained in production", "should_trigger": false, "split": "validation" },
   { "query": "how many log lines does our service emit per second right now", "should_trigger": false, "split": "validation" }

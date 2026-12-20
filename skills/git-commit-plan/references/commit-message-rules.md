@@ -1,6 +1,6 @@
 # Commit message rules
 
-Derived from two sources. First, the conventional-commit history of angular, vue, vite, tauri, electron and nest — around 130 commits read for subject length, body frequency, body shape and footer use. Second, two sibling skills: `slop-audit`, whose marker catalog supplied sections 3.2, 3.3, 3.5, 3.6, 3.8 and section 5, and `document-style`, whose language pass supplied the filler catalog in 3.10 and the questions that close section 9.
+Derived from two sources. First, the conventional-commit history of angular, vue, vite, tauri, electron and nest — around 130 commits read for subject length, body frequency, body shape and footer use. Second, two sibling skills: `slop-audit`, whose marker catalog supplied sections 3.2, 3.3, 3.5, 3.6, 3.8 and section 5, and `document-edit`, whose language pass supplied the filler catalog in 3.10 and the questions that close section 9.
 
 A repository's own convention outranks every rule here. A commitlint config, a hook, `CONTRIBUTING.md` or the existing log decides the format — always, including where this file's default is nicer.
 

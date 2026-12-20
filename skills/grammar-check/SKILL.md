@@ -14,7 +14,7 @@ Advisory copy-editor. It suggests, it does not rewrite — the author keeps the 
 
 This is the correctness/clarity lane, distinct from its siblings:
 - Removing AI-generation tells (clichés, artifacts, machine rhythm) → humanize-en.
-- Rewriting or de-bloating a Markdown document in place → document-style.
+- Rewriting or de-bloating a Markdown document in place → document-edit.
 - grammar-check never rewrites the whole text and never removes "AI voice" — it flags concrete errors and hands them back.
 
 ## Inputs

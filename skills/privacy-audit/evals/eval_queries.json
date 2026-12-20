@@ -18,5 +18,5 @@
   { "query": "the app store data-safety form we filled in last year, is it still accurate against the SDKs we ship now", "should_trigger": false, "belongs_to": "claims-audit", "split": "validation" },
   { "query": "mask client IPs in our access logs and pick the right level for the login-failed line", "should_trigger": false, "belongs_to": "logging-standards", "split": "validation" },
   { "query": "what's the difference between anonymisation and pseudonymisation in general terms", "should_trigger": false, "split": "validation" },
-  { "query": "write a short cookie banner text for our marketing site", "should_trigger": false, "belongs_to": "copywriting", "split": "validation" }
+  { "query": "write a short cookie banner text for our marketing site", "should_trigger": false, "belongs_to": "copy-write", "split": "validation" }
 ]

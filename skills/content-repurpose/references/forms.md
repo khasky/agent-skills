@@ -10,7 +10,7 @@ A run writes three files and no others. Each one is a form that serves a group o
 | regular | `2-regular.md` | `bastyon`, `daily-dev`, `facebook-wall`, `instagram`, `linkedin`, `mewe`, `minds`, `pixelfed`, `quora`, `vk-wall`, `wonderful-dev`, `youtube` | 2000 characters, the whole body counted, link line and footer included | `##` headings, short lists, one bare link line, the footer | an H1, a fenced block, a table, a command that contains a URL, a tag line |
 | short | `1-short.md` | `bluesky`, `flickr`, `flipboard`, `imgur`, `mastodon`, `peerlist`, `pinterest`, `threads`, `tiktok`, `truthsocial`, `x` | 280, counted the way `x` counts | complete plain sentences, at most one emoji | a heading, a list, a fence, markdown emphasis, a URL, a tag, the footer |
 
-The slugs are the canonical ones in `content-campaign/references/platforms.md`. The youtube channel post carries the `youtube` slug.
+The slugs are the canonical ones in `content-campaign-plan/references/platforms.md`. The youtube channel post carries the `youtube` slug.
 
 The files are numbered by reading size, short first, which is also the order a person scans a folder in. They are written in the opposite order: long, then regular from the long, then short from both.
 
@@ -66,7 +66,7 @@ These numbers move. When a platform's composer or server disagrees with a row he
 
 ## 4. What the publisher does with each file
 
-The three files are written for `content-publisher`, which fans each one out to the platforms in its `platforms` list. Knowing what it does keeps the files free of anything it would have to remove:
+The three files are written for `content-publish`, which fans each one out to the platforms in its `platforms` list. Knowing what it does keeps the files free of anything it would have to remove:
 
 - **Title.** The frontmatter `title` goes into the platform's own title field where one exists, and is left out where none does. That is why no body carries an H1.
 - **Hashtags.** The frontmatter `hashtags` list is a pool in priority order. Per platform, the publisher takes as many from the front as that platform's norm allows. It places them in the platform's own tag field where there is one, and otherwise as the last line of the body, after the footer. A platform without tags gets none. That is why no body carries a tag line.
@@ -76,4 +76,4 @@ The three files are written for `content-publisher`, which fans each one out to 
 
 ## 5. The pictures
 
-A post set gets two pictures, not one per form or per platform: `horizontal.png` at 16:9 and `vertical.png` at 9:16, written by `content-image-adapter`. Which one a platform takes is its `Picture` column in `content-campaign/references/platforms.md`, researched per platform in that file. Each form file declares the pictures its own platforms take, each entry marked with its `frame`, and the publisher picks per platform. With the default groups the regular and short forms take both: the regular form for `instagram` and `youtube`, and the short form for `pinterest` and `tiktok`; everything else, the whole long form included, takes the horizontal one.
+A post set gets two pictures, not one per form or per platform: `horizontal.png` at 16:9 and `vertical.png` at 9:16, written by `content-image-adapt`. Which one a platform takes is its `Picture` column in `content-campaign-plan/references/platforms.md`, researched per platform in that file. Each form file declares the pictures its own platforms take, each entry marked with its `frame`, and the publisher picks per platform. With the default groups the regular and short forms take both: the regular form for `instagram` and `youtube`, and the short form for `pinterest` and `tiktok`; everything else, the whole long form included, takes the horizontal one.

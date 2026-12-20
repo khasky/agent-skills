@@ -11,7 +11,7 @@
   { "query": "Check the test suite for fake-precision assertions and bare sleeps that scream 'a model wrote this test' - just report, don't touch it yet.", "should_trigger": true, "split": "validation" },
   { "query": "There's AI slop all over this file, comments that lie about what the code does - go ahead and fix all of it now.", "should_trigger": false, "belongs_to": "code-cleanup", "split": "train" },
   { "query": "Go through src/api/ and clean up every stale or narration-style comment you find - I don't need a report, just fix it.", "should_trigger": false, "belongs_to": "code-cleanup", "split": "train" },
-  { "query": "This onboarding guide reads like a template nobody edited - de-bloat the prose and make it publication-ready.", "should_trigger": false, "belongs_to": "document-style", "split": "train" },
+  { "query": "This onboarding guide reads like a template nobody edited - de-bloat the prose and make it publication-ready.", "should_trigger": false, "belongs_to": "document-edit", "split": "train" },
   { "query": "Check whether our README's claimed feature list still matches what the app actually does before we submit to the app store.", "should_trigger": false, "belongs_to": "claims-audit", "split": "train" },
   { "query": "Is an em dash in a comment always a sign something's AI-written, or can it be fine?", "should_trigger": false, "split": "train" },
   { "query": "just delete this one old console.log in src/index.js, that's it.", "should_trigger": false, "split": "train" },

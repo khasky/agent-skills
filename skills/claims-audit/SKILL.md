@@ -103,7 +103,7 @@ Done when: every claim has been driven to true, false or unverifiable against th
 
 ## What not to flag
 
-- Marketing language with no checkable content. "Fast", "simple", "built for privacy" — no constant decides these. Voice and bloat belong to `document-style` and `humanize-en`.
+- Marketing language with no checkable content. "Fast", "simple", "built for privacy" — no constant decides these. Voice and bloat belong to `document-edit` and `humanize-en`.
 - Honest rounding. "About a minute" against a 60-second constant is correct. Flag it only when the magnitude moved.
 - Stated intent. A roadmap item phrased as a plan is not a false claim; the same item phrased in the present tense is.
 - The same wrong sentence in six places — that is one finding with six locations, not six findings.

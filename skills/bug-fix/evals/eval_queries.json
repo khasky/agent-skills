@@ -11,12 +11,12 @@
   { "query": "why does the /invoices endpoint return an empty array for a customer who definitely has invoices", "should_trigger": true, "split": "validation" },
   { "query": "memory usage on the worker keeps growing in prod, it eats up 4gb in a day", "should_trigger": false, "belongs_to": "performance-audit", "split": "train" },
   { "query": "add a p99 latency check before the flash sale next week", "should_trigger": false, "belongs_to": "performance-audit", "split": "train" },
-  { "query": "we keep having the same deploy break every Friday for a month, find why our process allows it", "should_trigger": false, "belongs_to": "root-cause", "split": "train" },
-  { "query": "write unit tests for the discount calculator module", "should_trigger": false, "belongs_to": "test-writing", "split": "train" },
+  { "query": "we keep having the same deploy break every Friday for a month, find why our process allows it", "should_trigger": false, "belongs_to": "root-cause-analyze", "split": "train" },
+  { "query": "write unit tests for the discount calculator module", "should_trigger": false, "belongs_to": "test-write", "split": "train" },
   { "query": "what does the error code ECONNRESET mean in node.js", "should_trigger": false, "split": "train" },
   { "query": "rename the variable usrId to userId in auth.js", "should_trigger": false, "split": "train" },
-  { "query": "why do incidents keep happening during on-call handoff, no code bug involved", "should_trigger": false, "belongs_to": "root-cause", "split": "validation" },
-  { "query": "add tests for the new email validation module", "should_trigger": false, "belongs_to": "test-writing", "split": "validation" },
+  { "query": "why do incidents keep happening during on-call handoff, no code bug involved", "should_trigger": false, "belongs_to": "root-cause-analyze", "split": "validation" },
+  { "query": "add tests for the new email validation module", "should_trigger": false, "belongs_to": "test-write", "split": "validation" },
   { "query": "what's the difference between exit code 1 and exit code 127", "should_trigger": false, "split": "validation" },
   { "query": "explain what a null pointer exception is in plain terms", "should_trigger": false, "split": "validation" }
 ]

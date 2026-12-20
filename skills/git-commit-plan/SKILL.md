@@ -278,4 +278,4 @@ Give the report set out under Output contract above.
 | Fix the author identity on commits | git-author-rewrite |
 | Recover commits from an erased history | git-history-salvage |
 | Judge whether the code is any good | code-review, architecture-audit |
-| Write the tests the ladder runs | test-writing |
+| Write the tests the ladder runs | test-write |

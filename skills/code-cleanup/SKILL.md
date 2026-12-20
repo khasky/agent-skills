@@ -32,7 +32,7 @@ The FIX class is the highest-value work. Redundant comments are noise; stale com
 - Detection (on request) — when the user asks to find dead/unused code or logical inconsistencies ("find dead code", "unused code", "logical inconsistencies"): the detection-mode pipeline in `references/detection-mode.md` — mechanical sweeps, evidence-contract subagents, execute-to-verify. Findings first; fixes only for the findings the user picks.
 - Execution (given a findings list) — the user arrives with a report from `slop-audit`, `architecture-audit`, or a reviewer, and wants it applied. The list replaces Phase 1's own analysis; everything else holds — Phase 0 recon still runs (the report may predate the current tree), the rulebook still governs each edit, the FIX-PASS TRAPS below apply per finding, and Phase 2 still verifies. Restate what is in and out of scope before the first edit: a user who picked three categories gets three categories, and the lies found in the others are re-listed unfixed, never quietly swept in.
 
-Not for: functional changes or feature work, formatting-only churn (run the project formatter instead), generated/vendored code, or prose documents (use document-style).
+Not for: functional changes or feature work, formatting-only churn (run the project formatter instead), generated/vendored code, or prose documents (use document-edit).
 
 This skill is the only one in the set that edits for these reasons. `slop-audit` finds the markers and stops; `architecture-audit` reports drift and stops; both hand their findings here. When a report arrives, treat its every claim as a lead to re-verify, not a verdict to apply — the audit checked against a tree that may have moved, and a stale finding applied verbatim writes a new lie.
 

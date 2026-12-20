@@ -74,7 +74,7 @@ Defaults: all three forms with their default platform groups; language, idea, vo
 
 **The run folder is `repurpose/<slug>-<YYYYmmdd-HHMMSS>/` under the agent's scratch area.** The slug is the source kebab-cased to at most six words: its title, its filename without the extension, or its first heading when it was pasted. The stamp is the moment this run started. Working state (`source/`, `run-settings.md`, notes, brief, anchors, the claims ledger) goes there, and so does the finished posts folder (Phase 9). Two runs on one source produce the same slug, and the stamp is what keeps the second from overwriting a set the user may still be reading: an existing run folder is never written into or cleared. The memory files of `references/run-memory.md` stay in the `repurpose/` root. Nothing is written beside the source file or into the invocation directory.
 
-This skill never asks about publication time, timezone, cadence, targets or queues, and never writes `scheduled`, `timezone`, `status`, `target`, `targets`, `queue` or `cadence`. Those belong to `content-campaign` and `content-publisher`. It asks about media once, after all three files are written (Phase 10), and writes the `attachments` key the publisher reads.
+This skill never asks about publication time, timezone, cadence, targets or queues, and never writes `scheduled`, `timezone`, `status`, `target`, `targets`, `queue` or `cadence`. Those belong to `content-campaign-plan` and `content-publish`. It asks about media once, after all three files are written (Phase 10), and writes the `attachments` key the publisher reads.
 
 ## Rules that hold in all three forms
 
@@ -190,7 +190,7 @@ The three files exist. One question, and the run does not end before it is answe
 
 A supplied file is a path or a URL. A URL is downloaded into `media/` and the run says what it saved, from where, and its size and type. Anything that is not an image or a video is reported and the question asked again.
 
-For a picture or a video, read `references/media.md` and follow it: the two pictures come from `content-image-adapter`, a video becomes stills and a vertical short, nothing is drawn or generated, and the `attachments` key is added to the files whose platforms take them.
+For a picture or a video, read `references/media.md` and follow it: the two pictures come from `content-image-adapt`, a video becomes stills and a vertical short, nothing is drawn or generated, and the `attachments` key is added to the files whose platforms take them.
 
 **Then close `run-settings.md`**: fill its `Media` line with the answer, the files that came out of it, and which forms carry none.
 
