@@ -44,12 +44,16 @@ One exception, and it is about knowledge rather than convenience. `content-publi
 
 A check that cannot be written as an instruction with a stated threshold and stated evidence is not ready to be in a skill.
 
-## The plugin version moves with the skills
+## The version moves with a release
 
-`.claude-plugin/plugin.json` holds the version number, and a user installed through a plugin or extension sees new work only when that number changes. The other agents' manifests — `plugin.json` at the root (the Agent Plugins format that Copilot CLI, Cursor and Antigravity read), `.codex-plugin/plugin.json` (Codex), `gemini-extension.json`, `qwen-extension.json`, `.grok-plugin/plugin.json` (Grok Build) and `kimi.plugin.json` (Kimi Code) — repeat it and move with it in the same commit; `scripts/lint.py` fails when any of them disagrees, and when a commit changes `skills/` without raising the number: Claude Code keeps a plugin user on the installed version until it changes, so an unbumped change never reaches them. Bump it inside the same commit as the change that earns it, one step per commit, never in a commit of its own:
+`.claude-plugin/plugin.json` carries no version on purpose: Claude Code then tracks the commit, and every push to `main` reaches its installed users with no number to forget. So `main` holds only finished work; anything half done stays on a branch.
+
+The other agents' manifests carry the number: `plugin.json` at the root (the Agent Plugins format that Copilot CLI, Cursor and Antigravity read), `.codex-plugin/plugin.json` (Codex), `gemini-extension.json`, `qwen-extension.json`, `.grok-plugin/plugin.json` (Grok Build) and `kimi.plugin.json` (Kimi Code). `scripts/lint.py` fails when any of them disagrees with the root one, or when the Claude manifest pins a version.
+
+A commit does not raise the number. A release does, in all six at once, when the maintainer decides to make one. The step is the highest one earned by the changes since the last release tag:
 
 - **Patch** — anything inside a skill that already exists: wording, a `references/` file.
 - **Minor** — a skill folder added, or what a skill ships changing shape under an installed user (a file they could open or invoke leaving the folder).
 - **Major** — a skill folder removed or renamed, because an invocation that worked stops working.
 
-A commit that does several of these takes the highest step it earns. Nothing outside `skills/` moves the number: the README, this file, CI and the manifests themselves ship without a bump.
+Nothing outside `skills/` earns a step: the README, this file, CI and the manifests themselves.

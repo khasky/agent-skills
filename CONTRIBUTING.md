@@ -23,7 +23,7 @@ Reports share two vocabularies: findings are rated `Critical / High / Medium / L
 - **A description triggers on a request.** It says what the skill does and what the user asks for, in 300 characters at most, and never names a situation the agent would have to infer.
 - **Command-only where a wrong guess costs.** A skill that rewrites history, posts, deletes, probes a live target or runs for many sessions sets `disable-model-invocation: true` and joins the list in the README; no other skill may tell the agent to start it.
 - **A claim about triggering is a number.** A new skill whose description overlaps an existing one, and any rewritten description, comes with an eval set; a rate is quoted only from a run.
-- **The version moves with the skills.** A change under `skills/` raises it in every manifest in the same commit: patch for wording, minor for a new skill, major for a removed or renamed one.
+- **The version moves with a release.** A commit leaves it alone, and the Claude Code manifest carries none, so a push to `main` reaches Claude Code users at once. A release raises it in the other six manifests: patch for wording, minor for a new skill, major for a removed or renamed one.
 
 ## Adding a skill
 
@@ -31,7 +31,6 @@ Reports share two vocabularies: findings are rated `Critical / High / Medium / L
 2. One row in the README table and one entry in `llms.txt`.
 3. A row in [docs/skill-dependencies.md](docs/skill-dependencies.md) if it reads another skill's `references/`.
 4. A line in [docs/SOURCES.md](docs/SOURCES.md) if it adapts someone's work.
-5. A minor version bump in the same commit.
 
 ## Checks
 

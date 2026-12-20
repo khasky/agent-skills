@@ -572,21 +572,29 @@ def plugin_manifests_agree() -> list[str]:
     entries = {p.get("name"): p.get("source") for p in market.get("plugins", [])}
     if entries != {plugin["name"]: "./", "silverback": SILVERBACK}:
         fail.append(f"marketplace.json lists {entries}, expected {plugin['name']!r} from './' and 'silverback' from {SILVERBACK['url']}")
-    for key in ("description", "version", "license"):
+    for key in ("description", "license"):
         if not plugin.get(key):
             fail.append(f"plugin.json is missing {key}")
+    # version is omitted on purpose: Claude Code then tracks the commit and
+    # every push reaches installed users, with no bump to forget.
+    if "version" in plugin:
+        fail.append(".claude-plugin/plugin.json pins a version - installed users then stay on it until the next bump")
     if not SKILLS.is_dir():
         fail.append("the plugin ships skills/ and it is not there")
 
-    # The other agents' manifests repeat the name and the version. The Claude
-    # manifest is the one a release bumps; the rest follow it or fall behind
-    # silently for their users.
+    # The other agents' manifests repeat the name and carry the version a
+    # release raises. The root plugin.json is the one they are compared with:
+    # one left behind keeps its agent's users on the old release silently.
+    version = json.loads(read(ROOT / "plugin.json")).get("version")
+    if not version:
+        fail.append("the root plugin.json is missing version")
     for rel in ("plugin.json", ".codex-plugin/plugin.json", "gemini-extension.json", "qwen-extension.json",
                 ".grok-plugin/plugin.json", "kimi.plugin.json"):
         other = json.loads(read(ROOT / rel))
-        for key in ("name", "version"):
-            if other.get(key) != plugin.get(key):
-                fail.append(f"{rel} {key} is {other.get(key)!r}, .claude-plugin/plugin.json has {plugin.get(key)!r}")
+        if other.get("name") != plugin.get("name"):
+            fail.append(f"{rel} name is {other.get('name')!r}, .claude-plugin/plugin.json has {plugin.get('name')!r}")
+        if other.get("version") != version:
+            fail.append(f"{rel} version is {other.get('version')!r}, the root plugin.json has {version!r}")
         if not other.get("description"):
             fail.append(f"{rel} is missing description")
     # Copilot CLI reads .claude-plugin/marketplace.json too. Codex
@@ -624,46 +632,6 @@ def plugin_manifests_agree() -> list[str]:
     return fail
 
 
-def git_out(*args: str) -> tuple[int, str]:
-    run = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
-    return run.returncode, run.stdout
-
-
-def version_moves_with_skills() -> list[str]:
-    # A plugin install with a version in its manifest stays on that version:
-    # Claude Code answers "already at the latest version" to a pushed commit
-    # until the number changes. So a change under skills/ without a bump never
-    # reaches a plugin user. The pre-commit hook checks what is staged; CI,
-    # with nothing staged, checks the commit it was pushed.
-    manifest = ".claude-plugin/plugin.json"
-    code, staged = git_out("diff", "--cached", "--name-only")
-    if code == 0 and staged.strip():
-        changed, before, after = staged.split(), ("HEAD", manifest), None
-    else:
-        code, _ = git_out("rev-parse", "--verify", "--quiet", "HEAD~1")
-        if code != 0:
-            return []  # a shallow clone or the first commit: nothing to compare
-        _, names = git_out("diff", "--name-only", "HEAD~1", "HEAD")
-        changed, before, after = names.split(), ("HEAD~1", manifest), ("HEAD", manifest)
-    if not any(path.startswith("skills/") for path in changed):
-        return []
-
-    def version_at(ref: tuple[str, str] | None) -> str | None:
-        if ref is None:
-            return json.loads(read(ROOT / manifest)).get("version")
-        code, text = git_out("show", f"{ref[0]}:{ref[1]}")
-        return json.loads(text).get("version") if code == 0 else None
-
-    old, new = version_at(before), version_at(after)
-    if old is None or new is None:
-        return []
-    parse = lambda v: tuple(int(part) for part in re.findall(r"\d+", v)[:3])
-    if parse(new) <= parse(old):
-        return [f"skills/ changed and {manifest} stays at {new} (was {old}) - bump it as AGENTS.md describes, "
-                "or plugin users never receive the change"]
-    return []
-
-
 CHECKS = [
     ("skill frontmatter is valid", frontmatter_is_valid),
     ("command-only skills are flagged, listed and never auto-started", command_only_skills_are_consistent),
@@ -683,7 +651,6 @@ CHECKS = [
     ("skills that read external text mark it untrusted", untrusted_input_is_marked),
     ("eval sets are well formed", eval_sets_are_well_formed),
     ("plugin manifests parse and agree", plugin_manifests_agree),
-    ("a change to skills/ bumps the plugin version", version_moves_with_skills),
 ]
 
 
