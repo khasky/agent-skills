@@ -1,6 +1,6 @@
 ---
 name: content-image-create
-description: "Creates a picture for a post or article from its text: cover, diagram, comparison, code card, chart or carousel, built in code as a 3D scene or a flat page and rendered to PNG. Use when asked to make, draw or design an image for a post."
+description: "Creates a picture for a post or article from its text: cover, diagram, comparison, code card, chart or carousel, built in code as a 3D scene or a flat page and rendered to PNG. Use when asked to make, draw or design an image for a post. Not for resizing a finished one (content-image-adapt)."
 license: MIT
 compatibility: "Requires a Chromium-based browser the agent can run headless; the 3D look also uses Three.js in a temporary folder. No image-generation service is called."
 metadata:

@@ -30,6 +30,8 @@ Split the work into a passive phase (reading source, config, and dependency mani
 10. Specify the remediation — Describe the concrete fix per finding; do not apply it, and do not introduce new secrets or log sensitive data in what you propose.
 11. Stop on impact — If an active step shows signs of affecting the running system or its data (errors, state changes, account lockouts), stop that step and report before continuing.
 
+When nobody can answer (a CI job, a scheduled or headless run), do not wait for a reply. Take the narrowest reading of the request and say which one, skip every step that needs approval, and mark what depended on the answer `NOT ASSESSED`, naming the missing input.
+
 Done when: every candidate on the worklist has an explicit verdict, every confirmed finding has been swept for variants across the repo, and the report states what this static pass could not see.
 
 ## Anti-patterns (avoid in the remediation you specify)

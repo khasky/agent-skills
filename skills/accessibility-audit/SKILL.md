@@ -31,6 +31,10 @@ Read-only: it reports findings, each with the markup or attribute change that re
    - For automated assertions in tests: `axe-core` with `.withTags(['wcag2a','wcag2aa'])` targets a specific WCAG tier and can fail CI on violations; Playwright's `page.ariaSnapshot()` (1.59+) asserts the accessibility tree of dialogs, menus, and composite widgets — coverage beyond what axe/Lighthouse give.
    - Run automated scans at more than one viewport (mobile and desktop breakpoints, not only the default): focus-obscured, overlapping targets, and reflow violations appear or vanish with viewport size, so a single-viewport scan silently under-reports.
 
+An area comes back clean only when the check could have found something. For an automated scan that means it loaded the intended page in the state a user reaches (signed in, dialog open) and reported how many elements or rules it checked. For a search it means the search exited normally, covered files, and matched a control pattern known to be there. Otherwise retry once another way, then mark the area `NOT ASSESSED` with the reason. Contrast, focus order and announcements cannot be read off the source with certainty: without a rendered page they are `NOT ASSESSED`, not passed.
+
+When nobody can answer (a CI job, a scheduled or headless run), do not wait for a reply. Take the narrowest reading of the request and say which one, skip every step that needs approval, and mark what depended on the answer `NOT ASSESSED`, naming the missing input.
+
 Done when: the scope is stated, every checklist area below has been walked, each finding carries its location, its WCAG criterion and its fix, and whatever only a screen reader or a second viewport could settle is named as untested rather than assumed.
 
 ## Focus Areas and Checklist
@@ -125,7 +129,7 @@ Example of a populated finding:
 - **Severity:** Critical
 ```
 
-Summary: "Reviewed: [scope]. Found X critical, Y high, Z medium. Recommend automated scan (axe/Lighthouse) and keyboard/screen reader testing."
+Summary: "Reviewed: [scope]. Found X critical, Y high, Z medium. Not assessed: [area and why]. Recommend automated scan (axe/Lighthouse) and keyboard/screen reader testing."
 
 ## Severity
 

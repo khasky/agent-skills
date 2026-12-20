@@ -31,6 +31,8 @@ Use especially when: Under time pressure, "one quick fix" seems obvious, you've 
 
 If the bug is slowness, memory growth, or throughput — not a wrong result — the diagnostic path is a performance audit, not this correctness loop: call the Skill tool with "performance-audit" (measure tail latency, take a heap/CPU profile). Return here only once it narrows to a specific, reproducible defect.
 
+A sibling skill named in this file may not be installed. Say so and do its short form here. For slowness: measure p95 under the reported load and take one profile before touching code. For the regression test: write it in the repository's own runner, at the lowest level that reaches the bug, and watch it fail without the fix. For a recurring bug or a changed contract: record the open question in the report, with who has to answer it.
+
 ## The Four Phases
 
 Complete each phase before proceeding to the next.
@@ -127,13 +129,19 @@ When a fix is really an experiment (perf, flakiness, an unclear interaction), ru
 
 ## Red flags (stop and return to Phase 1)
 
-- "Quick fix for now, investigate later"
-- "Just try changing X and see if it works"
-- "Add multiple changes, then run tests"
-- "Skip the test, I'll verify manually"
-- "It's probably X, let me fix that" (without evidence)
+| Excuse | Reality |
+| --- | --- |
+| "Quick fix for now, investigate later" | Later does not come: the symptom is gone, and so is the evidence. |
+| "Just try changing X and see if it works" | If it works you do not know why, and if it fails you have learned nothing about the cause. |
+| "Add multiple changes, then run tests" | A green run cannot say which change mattered, and the useless ones ship with it. |
+| "Skip the test, I'll verify manually" | A manual check proves it once. The next change breaks it with nothing going red. |
+| "It's probably X, let me fix that" | Probably is a hypothesis. One probe costs less than a wrong fix and its revert. |
+| "One more fix" after two that failed | The picture of the problem is wrong, not the patch. Go back to the evidence. |
+| "It passes now, must have been flaky" | An intermittent failure has a cause and a rate. Measure the rate before calling it gone. |
+
+Two more signs, with no excuse attached:
+
 - Proposing solutions before tracing data flow
-- "One more fix" after already trying 2+ fixes
 - Each fix reveals a new problem in a different place
 
 ## Quick reference

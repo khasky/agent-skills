@@ -37,6 +37,8 @@ Reference files (load the one you need):
 5. Walk Tracks 3 to 7 against the map.
 6. Score, gate, report — Output. Stop there.
 
+When nobody can answer (a CI job, a scheduled or headless run), do not wait for a reply. Take the narrowest reading of the request and say which one, skip every step that needs approval, and mark what depended on the answer `NOT ASSESSED`, naming the missing input.
+
 Zero hits is not absence. Search honours ignore files, generated clients hide calls, and an SDK configured by a remote tag manager shows nothing in source. Search with ignores off before concluding a class never reaches a store, and put what source cannot show under NOT ASSESSED.
 
 Parallelizing (large scope). Tracks 3 to 7 are independent read-only lenses over one shared data map. Build the inventory and the map first, yourself — they are the frozen brief every lens needs, and two agents with two maps reach two verdicts. Then fan out one read-only sub-agent per track; merge at one barrier that owns severity, deduplication and the verdict. Resource preflight (before fan-out): keep a wave to a few sub-agents, fewer when each runs a browser, a language server or tests; go serial when the machine is already short on CPU or memory; where the runtime caps sub-agent concurrency itself, defer to it.

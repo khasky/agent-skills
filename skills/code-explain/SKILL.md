@@ -1,6 +1,6 @@
 ---
 name: code-explain
-description: "Explains how a codebase works, local or from any git URL, as one illustrated page: purpose, stack, structure, entry points, main flow, where to start reading, every claim cited. Use when asked to explain a repo."
+description: "Explains how a codebase works, local or from any git URL, as one illustrated page: purpose, stack, structure, entry points, main flow, where to start reading, every claim cited. Use when asked to explain a repo. Not for a full docs set (code-docs-write) or a non-code concept (concept-explain)."
 license: MIT
 metadata:
   author: Khasky

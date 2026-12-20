@@ -30,6 +30,8 @@ Four audit tracks — run the ones in scope:
 6. With a live connection, start from real load — the top statements by total time (calls × mean) from the engine's statement statistics or slow-query log, each mapped to its call site in code; that list orders Track B. Statistics collection off → the load-based part is NOT ASSESSED, and the missing collection is a Track D finding.
 7. Score, gate, report — see Output.
 
+When nobody can answer (a CI job, a scheduled or headless run), do not wait for a reply. Take the narrowest reading of the request and say which one, skip every step that needs approval, and mark what depended on the answer `NOT ASSESSED`, naming the missing input.
+
 Done when: the scope and the engine version are stated, every track in scope has been walked against both the schema and the query sites, and a table or call site that could not be read is on the NOT ASSESSED list rather than scored.
 
 ## Track A — Schema design

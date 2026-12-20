@@ -29,7 +29,7 @@ Do not activate to review test quality in a diff (code-review Phase 4 owns that)
 4. Agree the seams before writing a line of test code — write down which seams the tests will run against (the public entry points, the boundaries you will observe through) and put that list to the user. Nothing gets tested at an unconfirmed seam. You cannot test everything, and agreeing the seams up front is what puts the effort on the critical paths and the complex logic instead of spreading it evenly over every edge case; it also surfaces the disagreement while it is still cheap, rather than after twenty tests exist at the wrong level. Where the shape of the interface is itself the question (how deep the module is, where the seam belongs), the vocabulary is in `architecture-audit/references/design-vocabulary.md`; without that skill installed, agreeing the seam list still binds and only the shared words are missing.
 5. Design the case list before writing code — happy path, boundaries (empty, one, many, max), error paths (invalid input, dependency failure, timeout), and the bug class this code invites (off-by-one in pagination, timezone in date math, race in check-then-act). A guard, catch, fallback or normalization exists because some input once needed it: find that input and make it a case. Reading the code finds the cases, never their answers: each expected value comes from the contract (docs, types, what the caller needs), because a value copied from what the code returns today turns its bug into the test's expectation. For each state or enum value, check it against each consumer with two lists: the values the definition declares, and the branches that actually handle them, with line numbers; a value in the first list and not the second is an untested (often unhandled) case. Write the list down; each case becomes one test with one behavioral focus.
 6. Write behavior-first — assert observable outcomes through the public seam (return value, state change, emitted event, recorded call), never internals (private fields, call order of helpers). Test name states scenario and expectation ("rejects expired token with 401", not "test token 2").
-7. Prove every test can fail — run the new test against intentionally broken code (revert the fix, flip the branch, break the constant) and watch it go red, then restore and watch it go green. A regression test is proven both ways: fails without the fix, passes with it. A test that has never failed has proven nothing.
+7. Prove every test can fail — run the new test against intentionally broken code (revert the fix, flip the branch, break the constant) and watch it go red, then restore and watch it go green. A regression test is proven both ways: fails without the fix, passes with it. A test that has never failed has proven nothing. Allow three attempts at a test that will not go red on broken code, or will not go green on code you have shown to be right. Then stop and report the test, what was tried and what it shows: usually the wrong seam, a hidden dependency or a real bug in the code. Loosening the assertion until it passes is not an attempt.
 8. Run the suite and report — full relevant scope, exit code read, flaky behavior reported (a test passing only on re-run is a defect, not a pass — quarantine and report, never silently retry to green). Report the new tests as passed, failed, errored and skipped, separately: a setup error, a missing fixture, or a skip for a missing dependency is not a pass, and a new test that was skipped proves nothing.
 
 ## Rules by area
@@ -59,6 +59,17 @@ Proven to fail: <which mutation/revert made each go red>
 Run: <command> → <N passed, 0 failed, 0 errored, 0 skipped, exit 0>  (new tests counted apart from the existing suite)
 Not covered (and why): <cases deferred, with reason — not silence>
 ```
+
+## Common rationalizations
+
+| Excuse | Reality |
+| --- | --- |
+| "It passes, so it works" | A test that has not been seen to fail may be checking nothing. Break the code and look. |
+| "The code returns this, so I'll assert this" | That pins today's bug as the requirement. Take the expected value from the contract. |
+| "It only fails sometimes, a retry will do" | The retry hides a race that users will meet. Report it and find the cause. |
+| "The assertion is too strict, I'll relax it" | Relax it only when the contract allows the other value. Otherwise the code is wrong. |
+| "It's hard to test, I'll mock the rest" | With everything around it mocked, the mocks are what is tested. Move to a seam where the real parts run. |
+| "Too simple to need a test" | Then the test takes a minute, or the behavior is not worth listing. Say which. |
 
 ## Anti-patterns
 

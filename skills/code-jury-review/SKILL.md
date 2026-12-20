@@ -54,7 +54,7 @@ Address every session by its role key, never by model name: the same model can f
 ### Phase 1: Pin the change and the context
 
 1. Pick the ref the reviewers diff the working tree against. Default `HEAD` reviews uncommitted work; a base branch the user named (`main`) reviews committed work on a branch; a PR number resolves to its base. Genuinely ambiguous → one short question, no guess.
-2. Confirm the diff is non-empty against that ref before spending anything. Empty usually means the wrong ref or the wrong directory: committed work needs a base branch, not `HEAD`.
+2. Confirm the diff is non-empty against that ref before spending anything. Empty usually means the wrong ref or the wrong directory: committed work needs a base branch, not `HEAD`. Then record what is being judged: the head commit, and for uncommitted work a hash of the diff (`git diff <REF> | git hash-object --stdin`). Do not edit the change while the jury is out.
 3. Write down, from the work actually done:
    - **Problem** — what the change solves, one or two sentences.
    - **Approach** — how it solves it.
@@ -105,7 +105,8 @@ Done when: the judge has returned one verdict in the reviewer output shape, and 
 
 ### Phase 5: Present, then fix what the user picks
 
-1. Read the verdict; do not paste it. Present each finding in this shape, P0 first:
+1. Compare the head commit and the diff hash with the ones recorded in Phase 1. If either moved, say so at the top of the report, mark every finding whose file changed as not re-checked, and ask whether to run a fresh jury. A CI result is quoted only when it belongs to the reviewed commit.
+2. Read the verdict; do not paste it. Present each finding in this shape, P0 first:
 
    ````text
    path/to/file.ext
@@ -126,10 +127,10 @@ Done when: the judge has returned one verdict in the reviewer output shape, and 
    ````
 
    The reader decides seeing the code and the words together: never a bare `file:line`, never a description with no code. Only the code goes in a fence.
-2. Head the report with a short context block: the ref, the question the jury was given, the decisions passed as `[USER]`, the jury (role → model), the independence level, how many follow-up rounds ran, and anything the runtime forced (read-only by brief only, follow-ups without live sessions). End with the judge's one-line verdict: ship, fix first, or discuss.
-3. No changes against the ref, or no findings: one line, and stop.
-4. Ask the user which findings to fix. The jury changed nothing; the host makes the edits the user picks, then runs the project's own checks and reports their result.
-5. **Follow-up on the same run.** When the user disputes a finding or asks a sharper question, that is a follow-up, not a fresh review: send it to the judge, who re-queries the reviewers that hold the relevant context. A new jury runs only when the change itself moved or the user asks for a fresh one. Make the choice explicit (follow-up or fresh) and say which you took.
+3. Head the report with a short context block: the ref, the question the jury was given, the decisions passed as `[USER]`, the jury (role → model), the independence level, how many follow-up rounds ran, and anything the runtime forced (read-only by brief only, follow-ups without live sessions). End with the judge's one-line verdict: ship, fix first, or discuss.
+4. No changes against the ref, or no findings: one line, and stop.
+5. Ask the user which findings to fix. The jury changed nothing; the host makes the edits the user picks, then runs the project's own checks and reports their result.
+6. **Follow-up on the same run.** When the user disputes a finding or asks a sharper question, that is a follow-up, not a fresh review: send it to the judge, who re-queries the reviewers that hold the relevant context. A new jury runs only when the change itself moved or the user asks for a fresh one. Make the choice explicit (follow-up or fresh) and say which you took.
 
 Done when: every finding is shown with code and jury status, the user has chosen what to fix, and the chosen fixes are applied and checked.
 

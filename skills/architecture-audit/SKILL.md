@@ -35,6 +35,8 @@ Five audit tracks — run the ones in scope:
 6. Delegate breadth, keep the conclusion — on a large tree, fan out read-only explorers per subsystem (background, UI, docs-fidelity, …) and synthesize; don't flood one context with file dumps. Build the dependency map (step 2) first — it is the frozen brief every explorer shares, and where the synthesizer resolves cross-subsystem edges. Run the project's own build/test gates (Tracks B and E) centrally, never inside the parallel explorers — concurrent suite runs collide. Resource preflight (before fan-out): keep a wave to a few sub-agents, fewer when each runs a browser, a language server or tests; go serial when the machine is already short on CPU or memory; where the runtime caps sub-agent concurrency itself, defer to it.
 7. Score, gate, report — see Output.
 
+When nobody can answer (a CI job, a scheduled or headless run), do not wait for a reply. Take the narrowest reading of the request and say which one, skip every step that needs approval, and mark what depended on the answer `NOT ASSESSED`, naming the missing input.
+
 Done when: the scope is stated, the dependency map is drawn, every track in scope has been walked, and anything unread or unrun is on the NOT ASSESSED list rather than guessed at.
 
 ## Output

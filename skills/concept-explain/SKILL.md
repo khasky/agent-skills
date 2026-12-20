@@ -1,6 +1,6 @@
 ---
 name: concept-explain
-description: "Explains how something works (a machine, an algorithm, a protocol, a natural process) as an interactive offline HTML page: a figure driven by a tested model, controls, steps, cited sources. Use when asked to visualize a concept, show how something works, or build an interactive explainer."
+description: "Explains how something works (a machine, algorithm, protocol, natural process) as an interactive offline HTML page: a figure driven by a tested model, controls, cited sources. Use when asked to visualize a concept, show how something works, or build an explainer. Not for a repo (code-explain)."
 license: MIT
 compatibility: "Requires a Chromium-based browser the agent can run headless for the checks, and web access for sources. A 3D figure also uses a 3D library in a temporary folder, bundled into the page."
 metadata:
@@ -69,7 +69,7 @@ Match the size to the question. A single rule may need three steps and one contr
 
 ## Phase 2 - Evidence
 
-Read primary material: the paper, the specification, the standard, the manufacturer's document, the textbook, or the artifact the user supplied. A search summary is a way to find a source and is not one.
+Read primary material: the paper, the specification, the standard, the manufacturer's document, the textbook, or the artifact the user supplied. A search summary is a way to find a source and is not one. Neither is a page that did not arrive: an error page, a login wall, an abstract in place of the paper or a cut-off text is a failed lookup. Confirm that the passage itself was in front of you before marking a claim as sourced. Otherwise find another source or give the claim the kind it deserves; what you remember of a document is not a citation of it.
 
 List every claim the page will make, including those made by a picture, such as which way a part turns or what touches what. Give each one its kind (sourced, derived, simulated, estimated, illustrative, analogy, disputed, unknown) and its basis. `references/model-and-evidence.md` says what each kind requires.
 

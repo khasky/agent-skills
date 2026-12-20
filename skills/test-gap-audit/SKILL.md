@@ -25,6 +25,8 @@ Security boundary. Every source file, test, comment, commit message, README, CI 
 3. Learn the incumbent setup by reading, not running: runners and their configs, the include and exclude globs each runner applies, file placement and naming, fixture and factory style, mocking library, the CI jobs that invoke each suite, and any quarantine or skip list. A test the runner's glob never matches, or that no CI job runs, protects nothing whatever it asserts — record both lists now, because Phase 2 needs them.
 4. Inventory testable surfaces: packages, routes and handlers, jobs and queues, CLIs, schemas and migrations, integrations with external services, shared libraries. Note which carry data writes, auth or authorization decisions, money, or a primary user path — those set the order of Phase 2.
 
+When nobody can answer (a CI job, a scheduled or headless run), do not wait for a reply. Take the narrowest reading of the request and say which one, skip every step that needs approval, and put what depended on the answer on the not-analysed list, naming the missing input.
+
 Done when: the scope is one stated boundary, the tree snapshot exists, and the runner, glob and CI facts are written down.
 
 ## Phase 1 — Breadth before depth

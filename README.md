@@ -90,6 +90,7 @@ The same two commands settle any other agent whose own command has a skill's nam
 | [code-standards](skills/code-standards) | Naming, structure, and patterns for consistent code across a team |
 | [code-cleanup](skills/code-cleanup) | Behavior-preserving cleanup of AI-like code noise: comments, dead code, vague names, over-abstraction |
 | [dependency-upgrade](skills/dependency-upgrade) | Executes dependency upgrades in risk-classified batches, with changelog-driven majors and verification between steps |
+| [code-migrate](skills/code-migrate) | Ports code to another language, framework or runtime slice by slice, each slice compared with the old code on the same inputs |
 
 ### Testing
 
