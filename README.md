@@ -145,6 +145,7 @@ All audits are read-only and end in a SHIP / FIX / BLOCK verdict where they gate
 | [landing-audit](skills/landing-audit) | Landing page conversion structure: primary CTA, form friction, message match, trust elements |
 | [claims-audit](skills/claims-audit) | Public claims (site, README, store listing, privacy policy) against the code that decides them, then fixes drift |
 | [slop-audit](skills/slop-audit) | AI-slop markers across code, tests, docs and CI, ranked and handed to code-cleanup |
+| [social-warmup](skills/social-warmup) | Reads social feeds and discussions in Edge with a session timer, per-platform limits and exclusions |
 
 ### Git and repository operations
 
@@ -203,7 +204,7 @@ Some skills never start on a matching request and run only when you name them. E
 
 - **Rewrites a published history or posts to live accounts**: **git-history-reset**, **git-history-rebuild**, **git-author-rewrite**, **content-publish**.
 - **Deletes, probes or edits widely**: **skills-purge**, **pentest**, **dependency-upgrade**, **code-cleanup**.
-- **Long or many-session runs**: **performance-optimize**, **code-jury-review**, **code-docs-write**, **git-commit-plan**, **content-campaign-plan**, **style-mimic**.
+- **Long or many-session runs**: **performance-optimize**, **code-jury-review**, **code-docs-write**, **git-commit-plan**, **content-campaign-plan**, **social-warmup**, **style-mimic**.
 
 In Claude Code these carry `disable-model-invocation: true`: type `/agent-skills:<skill>` after a plugin install, `/<skill>` after a manual install. A skill that needs one of them says so and leaves the run to you. The field is Claude Code's, not part of the Agent Skills specification, so an agent that does not read it still matches these skills by description; there the confirmation gates inside each skill are what holds.
 

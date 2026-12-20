@@ -19,6 +19,7 @@ Some skills read a reference file that ships with another skill instead of keepi
 | pentest | `security-audit/references/checklists.md` |
 | root-cause-analyze | `humanize-en/references/domain-postmortems.md` |
 | slop-audit | `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
+| social-warmup | `content-publish/references/platform-posting.md` |
 | style-mimic | `content-publish/references/browser-interaction.md`, `humanize-en/references/spelling-variants.md` |
 | test-write | `architecture-audit/references/design-vocabulary.md` |
 | translate-ru-en | `humanize-en/references/lexicon.md`, `humanize-en/references/spelling-variants.md` |
