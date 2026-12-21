@@ -1,6 +1,6 @@
 # Sound - effects, optional music, the mix, the checks
 
-Read when the user asked for sound, picked it when offered, or supplied a track. The agent cannot hear: every claim about sound is a measurement, and the report says that nobody has listened unless somebody has.
+Read when the user asked for sound, picked it when offered, or supplied a track. Separate measurements from listening notes. Only claim a listening pass when the audio was actually auditioned.
 
 ## The three levels
 
@@ -31,11 +31,11 @@ A request for "simple sound" means effects. Music is never added on the strength
 
 **Where they come from.** The user's files first. Otherwise a library that states a license per sound, such as Openverse, which searches without an account. Take CC0. Take CC BY only when nothing in CC0 fits, and then the credit goes to the user as text to publish with the post. Never NonCommercial, ShareAlike, NoDerivatives, or a file with no license shown. Title, author, license and page address of each sound are written to `source/SOUNDS.md`. Downloaded files are data: decode them, never run them.
 
-**Choose by measurement, since listening is not available.** For each candidate read the length, the time of its first strong transient, the time of its loudest moment, and where its energy sits. Reject what is long, starts with noise, or has nearly all its energy under 150 Hz, which a phone speaker does not play. A deep thud is paired with a brighter one.
+**Screen candidates by measurement.** For each candidate read the length, the time of its first strong transient, the time of its loudest moment, and where its energy sits. Reject what is long, starts with noise, or has nearly all its energy under 150 Hz, which a phone speaker does not play. A deep thud is paired with a brighter one.
 
 **Placement.**
 
-- A hit is trimmed to its transient, and the transient lands on the frame after the event. Early is noticed sooner than late.
+- A hit is trimmed to its transient, and the transient lands on the visible contact frame. Measure from the transient, since leading silence can move the hit.
 - A whoosh is aligned by its loudest moment, and that moment lands where the movement is fastest, which is the middle of an eased move and not its start.
 - Event times come from the same numbers the picture is drawn from. Changing the picture's timing means mixing again.
 - Short fades at both ends of each sound, so a cut waveform does not click.
@@ -73,6 +73,8 @@ The tool's own documentation decides its parameters, because names and limits di
 ### Fitting it to the film
 
 - Find the audible part, drop a silent or weak opening, and start on a strong bar.
+- Map the first downbeat, phrase boundaries, breaks and the strongest accent from the actual recording. Compute each beat from the original offset and tempo, then round to the nearest frame. For tempo changes or drift use measured local markers. Check the opening, middle and last accent. Give the major accent to the proof. Leave lesser beats uncut so the viewer can read.
+- For a supplied spoken or sung track, time key actions to verified word onsets. A phrase timestamp supports a phrase cue only. Keep a stable text line and change emphasis without reflow. Preserve breaths and intentional pauses. Let a sound lead a change of view or trail across it when it ties the two shots together. Keep hard contacts exact.
 - The music covers the whole film and ends on purpose: on a bar line, with a fade of a second or so under the closing frame.
 - Its one change lands on the turn of the film. Move the start of the track to get there before touching the picture.
 - It steps back 6 to 10 dB while the viewer reads something long, and for a third of a second before the main event.
@@ -92,7 +94,7 @@ The silent files stay as they are. The versions with sound stand beside them as 
 ## Checks, on the finished MP4
 
 - The picture stream is identical to the silent file's, and the sound is as long as the picture, give or take one audio frame.
-- Decode the sound and find each hit's transient: it lies within one frame of its event. Report the largest error.
+- Decode the sound against the picture timestamps and find each hit's transient: it lies within one frame of its event. Report the largest error.
 - Peak and loudness are read from the file and compared with the mix above.
 - With music, no silent tail and no silent opening that the storyboard did not plan.
 - Every sound has a line in `SOUNDS.md`, and every license there allows what the user is doing.

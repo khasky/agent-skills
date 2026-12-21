@@ -2,6 +2,23 @@
 
 Numbers here are starting values. A subject that needs another value gets it, and the storyboard says why.
 
+## Build the short version
+
+Read the opening, body and ending together. Identify the subject, the question or starting state, the finding or mechanism that answers it, and the consequence for the viewer. Preserve the qualification that would change what someone believes or does. Drop greetings, links, repetition and secondary examples first. A provocative opening may be the position the author ultimately rejects.
+
+Choose the sequence that fits the source.
+
+| Post | What the viewer should be able to follow |
+| --- | --- |
+| Investigation | Question, what was examined, observation, what the evidence permits or leaves open |
+| Tool or release | Task, meaningful action, visible change, practical use or constraint |
+| Explanation | Unfamiliar idea, concrete comparison, how far the comparison holds |
+| Advice or opinion | Decision, reason, suggested action and when it applies |
+
+Draft one short thought per beat. Name the subject in the opening. Let each later thought answer a question raised by the last. Carry a noun or a visible object across the join so references stay clear. Write complete clauses where the picture cannot supply the verb. A short label works when the viewer can already see the relationship. End on the actual finding, limitation or useful action. An author recommendation stays a recommendation even if a number appears in the previous shot.
+
+Pair every thought with a visual change that explains it. Show which part was added, which condition filtered the set, or what remained unchanged. Reuse the affected object and direct attention to the difference. If swapping in another post's words leaves the animation equally plausible, redesign the action. For a conceptual diagram, distinguish illustration from measured data or actual product output.
+
 ## The beats
 
 A film this short makes one argument. The usual order, with beats merged or dropped to fit:
@@ -15,13 +32,30 @@ A film this short makes one argument. The usual order, with beats merged or drop
 
 For each beat write: *the viewer now believes ___*. A beat that cannot finish the sentence is cut. Two beats that finish it the same way are one beat.
 
-Then cover the words. If the pictures alone no longer tell what happened, the words are carrying a film that has no pictures yet.
+Check the script in order with no visuals. Restore a missing subject, connection or conclusion. Then hide the captions and check whether the action still shows the relevant change. Text can supply names, reasoning and qualifications that an image cannot express.
+
+## Standalone review
+
+Review the decoded cut in order, muted and without the accompanying post. Use playback at normal speed when available. Otherwise inspect a sequence of frames including all settled captions and transitions and report that limitation.
+
+1. Retell the subject, what explains it and the result in a sentence using only information visible in the cut. Point to the time each becomes clear. A topic or a pair of numbers alone fails.
+2. Compare that retelling with the intended answer and the source. Reject a missing logical step, a stronger claim or a lost caveat. If the ending only works with the original post open, rewrite the preceding beat and ending together.
+3. Check each join for continuity of meaning as well as movement. If the next caption answers a different question, add the missing connection or remove the detour. Retest the complete sequence after timing changes. Never claim an independent viewer test from a self-review.
+
+## Plan the edit
+
+Give each beat an in point, an action cue, a settled state and an exclusive out point on one frame grid. Keep the source fact and the outgoing object's position, size and direction beside it. Adjacent ranges meet at one boundary. Count a shared transition once. Round absolute boundaries once at the delivery rate, then subtract to get lengths. Check the last included frame of the film.
+
+Choose coverage for the question. Establish enough space to understand the action, move close for the cause, then show the changed relationship. An uninterrupted move suits a continuous process. A cut suits a change of scale, elapsed time or a contrast. Keep screen direction across the line of action unless a visible turn reorients the viewer. Place the incoming subject near the outgoing point of attention or allow a beat to find it.
+
+For a demonstration, mark intention, contact, response and consequence separately. Show the actual result long enough to inspect it. In a comparison keep scale, camera and baseline fixed. For discrete values reveal the measured states directly. A moving mark between them can look like a measurement.
 
 ## Reading time
 
-A line is fully visible for at least half a second plus 0.3 seconds a word, counted from the moment it has landed. A command or a path reads slower: count each part between separators as a word. The closing line gets two seconds at least.
+A caption stays fully visible for at least half a second plus 0.3 seconds per word. Count the whole thought across wrapped lines and any new labels that must be read alongside it. Start after the last required word settles and stop before the exit begins. Budget separate time for a new diagram or an action the eye must track. A command or a path reads slower: count each part between separators as a word. The closing line gets two seconds at least.
 
 - The rule covers everything the beat turns on, not only sentences: a label on a moving object, a state that flips, a result that arrives. Each is held for its reading time after it changes. This is the fault a storyboard hides most often.
+- If the cut runs long, simplify wording or drop a secondary detail. Preserve the cause, outcome and essential caveat. Extend the shot within the brief if needed.
 - One thing to read at a time. While a line is being read, nothing else of weight moves.
 - Words already read leave, or step back to a quiet state.
 - Typing letter by letter belongs to things that are typed in life, such as a command. A headline arrives whole, or word by word.
@@ -38,12 +72,20 @@ A line is fully visible for at least half a second plus 0.3 seconds a word, coun
 
 ## Moving in a 3D scene
 
-- **Things obey weight.** They fall faster and faster and settle with one small bounce, slide out with a turn, and what rested on them drops into the gap. Landing, sinking and toppling tell more than fading.
+- **Things obey weight.** They accelerate in free fall and settle according to material, slide out with a turn, and what rested on them drops into the gap. Landing, sinking and toppling tell more than fading.
 - **The camera moves for a reason,** and at most once a beat: near for a detail, back for the whole, across to the other side. It eases at both ends and takes about a second. Between moves it may drift by a degree or two, slow enough that labels read as still.
 - **Each beat has a calculated framing,** and the camera travels between framings. While it travels, nothing that must be read appears.
 - **Reveal by opening.** A lid sinks, a case shuts around a message, a block rises under what stood on thin shelves. The reveal shows the claim, where a fade only shows the next item.
 - **The headline does not ride with the camera.** It stays on the page, in a place the objects never cross, unless something flies past in front of nothing to read.
 - Glows, sparks, dust and lens effects are left out until the plain scene works, and then usually are not missed.
+
+## Make weight and light believable
+
+- Block the extreme poses and contact before interpolating. For a throw, lead with a shift of weight, release along the arc, then let the lightest part trail. Inspect equal-time samples. Wider spacing means greater speed. A heavy object takes effort to start and needs a reason to rebound. A soft one can compress at contact and recover. Keep planted points fixed in world space.
+- In a character beat, stage the thought before the gesture. Eyes find the target, the head follows, then the torso. Test the pose as a solid silhouette. For a drawn look hold the outline over several frames with a stable seed per drawing and part. Keep labels and the camera independent of line texture.
+- Fix scale, horizon and key light across views. Anchor the object with a contact shadow that tightens as the gap closes. Follow the same edge through the move. Reflections change with angle, surface marks travel with the object, and a nearer object occludes a farther one. Check the floor for sliding and the underside for light leaks.
+- A dolly changes foreground spacing against the background. A zoom changes framing from a fixed viewpoint. Choose the one that reveals the needed fact. For a large graphic zoom interpolate the logarithm of scale so each interval covers a similar ratio. Keep the focus target stable through the move.
+- Check the fastest sweep at delivery cadence. If the subject skips past the target, adjust travel or duration first. If blur is still wanted, average deterministic samples within the shutter interval for the moving layer only. Keep samples on their side of a cut and composite crisp type afterward.
 
 ## Joins
 
@@ -56,7 +98,7 @@ The frame at the end of one beat is the beginning of the next. In order of prefe
 
 A crossfade between two unrelated screens is what is left when no join was designed. When one thing pushes another, both run on one curve over the same seconds, or the pusher passes through what it should be moving. Things leaving together go the same way, or in lanes that do not cross.
 
-Between an exit and the next entrance there is never a moment with nothing on the stage.
+Keep a continuous background under both layers during a wipe. Check which layer owns the occluding edge before, during and after the crossing. Between an exit and the next entrance there is never a moment with nothing on the stage.
 
 ## The tall film
 
