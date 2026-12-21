@@ -4,7 +4,7 @@ Numbers here are starting values. A subject that needs another value gets it, an
 
 ## Build the short version
 
-Read the opening, body and ending together. Identify the subject, the question or starting state, the finding or mechanism that answers it, and the consequence for the viewer. Preserve the qualification that would change what someone believes or does. Drop greetings, links, repetition and secondary examples first. A provocative opening may be the position the author ultimately rejects.
+Read the opening, body and ending together. Identify the subject, the question or starting state, the finding or mechanism that answers it, and the consequence for the viewer. Preserve the qualification that would change what someone believes or does. Drop greetings, social links, repetition and secondary examples first. A provocative opening may be the position the author ultimately rejects.
 
 Choose the sequence that fits the source.
 
@@ -18,6 +18,16 @@ Choose the sequence that fits the source.
 Draft one short thought per beat. Name the subject in the opening. Let each later thought answer a question raised by the last. Carry a noun or a visible object across the join so references stay clear. Write complete clauses where the picture cannot supply the verb. A short label works when the viewer can already see the relationship. End on the actual finding, limitation or useful action. An author recommendation stays a recommendation even if a number appears in the previous shot.
 
 Pair every thought with a visual change that explains it. Show which part was added, which condition filtered the set, or what remained unchanged. Reuse the affected object and direct attention to the difference. If swapping in another post's words leaves the animation equally plausible, redesign the action. For a conceptual diagram, distinguish illustration from measured data or actual product output.
+
+## A product workflow in motion
+
+List the essential points of the whole post before selecting an example. For each supported point, assign a visible moment in the storyboard. Cover the task, representative inputs, distinct capabilities, what changes, the useful output and the limits that affect its use. Include deployment or data handling when it matters to the decision. A single example can connect these points. If it only shows one feature, widen the sequence to cover the rest.
+
+Show the input before it changes. Keep it identifiable as an operation adds, removes or transforms something. Reveal the consequence where it occurs and show how the result informs the next action. For multiple paths, show where they diverge and how their outcomes differ. Highlighting successive paragraphs of a finished diagram alone fails this test.
+
+When the source identifies a public product page or repository relevant to the post, show its exact URL once in a stable, readable position alongside the result. Reserve enough time to read it. Omit unrelated links, tracking links and private addresses. Never guess a destination.
+
+Review with captions hidden first. The workflow should still be traceable. Restore captions and match every essential point to a timestamp in each cut. If a point is missing, revise the action or extend the cut within the requested duration. Under a hard cap, combine related steps and report any remaining omission. Never hide the limitation that changes the conclusion.
 
 ## The beats
 

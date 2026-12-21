@@ -2,7 +2,7 @@
 
 Shared by `content-image-create` and `content-video-create`. The post's claim is built as a small set of solid objects, lit and photographed like a product shot: thick shapes with rounded edges, soft shadows, clear colors, words printed on the objects themselves.
 
-Flat drawing stays right for three things: a chart whose lengths are read exactly, a long piece of code, and a user or brand that asks for flat. A third dimension never carries a quantity.
+Use flat drawing for a product workflow explained as a visual article, a chart whose lengths are read exactly, a long piece of code, and a user or brand that asks for flat. A third dimension never carries a quantity.
 
 ## From the claim to the objects
 

@@ -32,6 +32,14 @@ Bundled files (load on demand):
 - Cutting a file the user supplied into stills and a short belongs to the skill that holds the posts, `content-repurpose`.
 - Leave the post intact. Write concise, connected screen copy in the requested language. Paraphrase faithfully unless exact wording is requested. Preserve verbatim quotations, identifiers, units, numbers and the strength of the evidence.
 
+## Product and tool explainers
+
+Default to a visual article when the post explains how a tool works. Give the product name the strongest type in the first frame. Pair an editorial headline with a working diagram and a short explanation beside the step it explains. Use a clear serif headline, a readable sans serif for details, generous space and one accent for the change. Reflow the explanation below the action on a narrow screen. A requested style takes precedence.
+
+Animate the workflow itself. Follow the same input through the operations to the visible result and its practical use. Apply the coverage and link checks in `references/story-and-motion.md` before choosing a look.
+
+Keep production notes, style names, scene numbers, category badges and generic slogans off screen. Explain a property only where it changes the workflow or the viewer's decision. Use an unmistakable schematic for a reconstruction and disclose it in the report. Keep any qualification needed to avoid misleading the viewer on screen. Omit author handles, signatures, social footers and watermarks unless explicitly requested, even when present in the source.
+
 ## Choose the stopping point
 
 - **Style comparison** may isolate one moment for a look test. Label it as an excerpt. When comparing videos of a post, carry the complete short story through every variant. **Storyboard** gives the chosen sequence as timed stills. **Draft** gives a playable low-resolution MP4 with the whole argument intact. Reduce rendering cost before cutting meaning. Stop at the requested stage. Share paths, the decision each artifact tests and what remains provisional. Keep the editable source for the next pass.
@@ -66,7 +74,7 @@ Aim for 12 to 25 seconds. Let comprehension and measured reading time determine 
 
 4. **Direct the film.** Choose the visible proof first. For spatial subjects start with Three.js and HTML. For exact comparisons, code or UI keep the evidence flat. Check nearby films in the series for repeated staging and motion. Follow the user's design or compare directions by `references/art-direction.md`. For an open brief, show a small choice early while work is cheap. Skip alternatives for a rush draft or delegated choice.
 
-5. **Time the storyboard** by `references/story-and-motion.md`. For three to six beats, record the viewer's new understanding, framing, action, exact words, time range and join. Reserve reading holds before fitting music. Use one timeline for both shapes, sound and revisions.
+5. **Time the storyboard** by `references/story-and-motion.md`. For each beat (usually three to six), record the viewer's new understanding, framing, action, exact words, time range and join. Reserve reading holds before fitting music. Use one timeline for both shapes, sound and revisions.
 
 6. **Check stills first.** Render and inspect the fullest frame of every beat in each requested shape. Reuse the chosen style frame where it matches. Fix weak compositions here. For a timing draft, simple shapes at the planned size and real type suffice.
 
@@ -92,6 +100,8 @@ On the source, verify repeatable seeking and check the claims against the post. 
 - Size, frame rate, duration, frame count, codec and pixel format are read from the file and match the plan.
 - The picture is not blank, the first frame already shows the subject, and the last frame is complete, because players use both as the poster.
 - The same second rendered twice gives the same image, and so does rendering it after a later one.
+- For a product post, check the decoded opening for the name and the settled result for the applicable link. Check both at phone size. Match every essential point to a visible action or explanation and remove any leftover template text or unrequested attribution.
+
 - The muted cut conveys the topic, the essential reasoning and the supported outcome without a post, filename or gallery label. Each caption group gets its full reading time.
 - No element leaves the frame unplanned, no two texts overlap, and no stretch longer than about 2.5 seconds is frozen without a reason, the final hold included in the plan.
 - Verify names, commands, numbers and quotes against the source. Check paraphrases and visual comparisons for meaning, scope, units and attribution.

@@ -96,6 +96,16 @@
         "Follows a rejected item all the way to its owner",
         "Does not force a style menu or claim access to unseen prior episodes"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Make a muted video in both shapes for my post about Tallyfern. It groups duplicate catalog records, checks uncertain matches through an external service and leaves unresolved pairs for an editor. The post ends with https://example.org/tallyfern and my usual social signature.",
+      "expected_output": "A visual article follows the records through the tool to a review decision.",
+      "assertions": [
+        "The product name opens the film and the supplied repository URL remains readable alongside the result",
+        "With captions hidden the same records can be followed through grouping and review, including an unresolved case",
+        "The cut explains the external check at the relevant step and contains no author credit, production labels or decorative badges"
+      ]
     }
   ]
 }
