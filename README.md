@@ -9,7 +9,7 @@
 
 Skills for AI coding agents: code review, test writing, design docs, debugging, security audits, refactoring, and cleaning up AI-written code and text. Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskills.io) format, distilled from public collections and large open-source practice, then sharpened on real repositories.
 
-Works with Claude Code, Claude.ai, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, opencode, Amp, Windsurf, Antigravity, Kilo Code, Qwen Code, Kimi Code, Grok Build, and any other agent that supports the standard.
+Works with Claude Code, Claude.ai, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, opencode, Amp, Windsurf, Antigravity, Kilo Code, Qwen Code, Kimi Code, Grok Build, Droid, and any other agent that supports the standard.
 
 ## Repository layout
 
@@ -36,12 +36,13 @@ The plugin installs every skill at once and updates with the repository. Pick th
 | Gemini CLI | `gemini extensions install https://github.com/khasky/agent-skills` (add `--auto-update` to follow the repository) | `gemini extensions update agent-skills` | `gemini extensions uninstall agent-skills` |
 | Qwen Code | `qwen extensions install https://github.com/khasky/agent-skills` | `qwen extensions update agent-skills` | `qwen extensions uninstall agent-skills` |
 | Kimi Code | `/plugins install https://github.com/khasky/agent-skills`, then `/reload` | the `/plugins` panel, Installed tab, then `/reload` | `/plugins remove agent-skills` |
+| Droid (Factory) | `droid plugin marketplace add khasky/agent-skills`, then `droid plugin install agent-skills@agent-skills --scope user` | `droid plugin marketplace update agent-skills`, then `droid plugin update agent-skills@agent-skills --scope user` | `droid plugin uninstall agent-skills@agent-skills --scope user` |
 | Grok Build | `grok plugin install khasky/agent-skills --trust` | `grok plugin update agent-skills` | `grok plugin uninstall agent-skills` |
 | Cursor | `git clone https://github.com/khasky/agent-skills ~/.cursor/plugins/local/agent-skills`, then **Developer: Reload Window** | `git pull` in that folder | delete the folder |
 | Antigravity CLI | clone the repository, then `agy plugin install <clone>` | `git pull` in the clone, then the `install` again | `agy plugin uninstall agent-skills` |
 | Kilo Code CLI | clone the repository, then add its `skills` folder to `~/.config/kilo/kilo.jsonc`: `"skills": { "paths": ["C:/repos/agent-skills/skills"] }` | `git pull` in the clone | remove the path |
 
-Qwen Code prefixes a plugin skill with the extension name: `agent-skills:code-review`. Kimi Code runs one as `/skill:agent-skills:code-review`. CI installs the plugin into Claude Code, Codex, Copilot CLI, Gemini CLI and Qwen Code on every push; the other rows follow each agent's documentation.
+Qwen Code prefixes a plugin skill with the extension name: `agent-skills:code-review`. Kimi Code runs one as `/skill:agent-skills:code-review`. Droid reads the Claude Code marketplace and names it after the repository rather than the manifest's `name`, hence `agent-skills@agent-skills`. CI installs the plugin into Claude Code, Codex, Copilot CLI, Gemini CLI and Qwen Code on every push; the other rows follow each agent's documentation.
 
 
 ## Install manually
