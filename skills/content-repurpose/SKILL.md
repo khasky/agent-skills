@@ -157,6 +157,7 @@ The regular form is the long form's argument retold for a feed: the opener, the 
 - **Nothing that breaks on a plain-text composer.** No fenced block, no table, no command containing a URL (`linkedin` rewrites every URL it finds, commands included), inline code only for identifiers a reader would copy. A list is `- ` items of one line each.
 - **The link** is one bare URL on its own line, after the closing verdict and before the footer, and it is the first entry of `links`.
 - **The footer** follows exactly as in the long form, with the `***` line above it.
+- Keep named profile links in the Markdown source. In plain-text previews and exports for either form, retain just the handles and platform labels when links cannot sit behind the names. Never append the profile addresses in parentheses. Keep the standalone project URL above the footer.
 
 ## Phase 7 - Derive the short form from both
 

@@ -22,7 +22,9 @@ The image input is in the composer and finding it takes one query. Attach throug
 
 The composer lives on the profile route only. `bastyon.com/index?read=1` renders the feed and its `.common_share_article_wrapper` elements are feed post cards, not the composer — scoping to the first of those lands in a stranger's post. `bastyon.com/post?share=true` answers *Post not found*. The composer, its dropzone and `div.dopost` all exist on `bastyon.com/<handle>?read=1`, and the handle is the `href` of the avatar link in the top-right corner.
 
-The image upload can fail to complete on a given attempt. `setInputFiles` on the dropzone's own input is accepted, and then no thumbnail ever renders while `.spinner` stays visible through 36 seconds of polling; a fresh tab reproduces it exactly. Note that the spinner is visible even before any upload, so its presence alone is not the signal — the absence of any `img` inside `.item.images.upload.dropZone` is. That is one failed attempt, not a platform limit: the same upload goes through on a later attempt, so it falls under the retry protocol at the end of this file. Bastyon has no post editing, so publishing text-only to get past it makes adding the picture later a delete-and-repost; do that only when the user says so.
+The spinner is visible even before an upload. Check for the attachment in the share wrapper and use the upload retry protocol if it is missing. Never drop the planned picture just to get past a stalled upload.
+
+For an authorized correction, open the existing permalink and check the author's `.metapanelitem.metmenu` for Edit Post. Verify the old text in the populated `.emojionearea-editor`. Preserve the image, link and tag chips. The edit form's `.dopost` reads Save. After saving, reopen the same permalink and check for a blockchain hold. A pending confirmation is no reason to submit again.
 
 The tags control is `input.sminput[placeholder="Categories and tags"]` (see *Hashtags do not exist inside the body* below); clear anything typed there that did not commit to a `.tagsCont` chip.
 

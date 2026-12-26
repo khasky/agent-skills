@@ -16,7 +16,7 @@ What the diff compares, each one a number or a string rather than an impression:
 
 - Paragraph shape. Count the blank lines in the source body and the blank lines in the published text; the two numbers are equal. This is the check that has failed most often and the one a length comparison cannot catch — a LinkedIn post shipped at the right character count with every one of its fourteen paragraph breaks collapsed into a single newline, so the post rendered as a wall. Where the source deliberately keeps lines tight (a fenced block, a label above its URL), those stay tight in the published copy too; the count is per gap, not a blanket rule.
 - The first 40 and last 40 characters of the body.
-- Every URL the source carries, present and anchored.
+- Compare URLs against the destination rendering in `post-formatting.md`. Check the project URL separately from author profiles. Verify named footer links where supported. Else verify handles and platform names without appended profile addresses, including shortened or auto-linked addresses. Preserve tags after the footer.
 - Every heading, list and code span the platform renders, at the count the source declares.
 - The image: present, at the position the source implies, and the one this run uploaded.
 - The footer's line count. A footer of three lines is three lines on the page. Every Markdown surface treats the bare newlines between them as spaces, so the block arrives as one run-on sentence unless the source carries hard breaks or the run converted them to `<br>`; the composer shows the lines correctly either way, so only the published page tells.

@@ -21,7 +21,11 @@ The class is a hypothesis until the live page proves it. `wonderful-dev` renders
 
 ## Stripping for plain-text composers
 
-Remove, in this order: fence lines (` ``` ` and ` ```lang `, keeping the code lines), inline backticks, `> ` quote markers, `**` and `*` emphasis, a line holding only `***` or `---`, and flatten `[text](url)` to `text (url)`. Then collapse three or more consecutive newlines to two.
+Separate the author footer before stripping markup. Identify it from the source footer and its position after the separator. Keep the project URL, references and trailing hashtags outside the footer.
+
+For a footer with handles followed by platform names, keep each profile URL behind its label when the destination supports named links. Otherwise render only the label. For example, `handle — [Site](https://example.org/handle) / [Blog](https://example.org/blog)` becomes `handle — Site / Blog`. Never append profile URLs in parentheses or on separate lines. Preserve the introduction, handles, separators, line breaks and order. Check the actual preview for literal Markdown or expanded profile URLs, including on rich editors that strip anchors.
+
+In the main text, remove fence lines (keeping the code lines), inline backticks, quote markers, emphasis and standalone separators. Flatten body links from `[text](url)` to `text (url)`. Keep bare project URLs intact. Then rejoin the body, rendered footer and any tags with the original paragraph gaps.
 
 A heading is not stripped to bare words, because a plain line of text between paragraphs reads as a stray sentence and the section break disappears. Replace each heading's `#` markers with one emoji that fits the heading's words, followed by a space and the heading text: a section about cost takes one from the money group, a section about a failure one from the tools or warning groups, a list of findings a pin or a magnifier. Take them from the rendering-safe palette and gate in `content-repurpose/references/authored-style.md` (section 8), use a different emoji for each heading of one post, and fall back to `📌` where nothing fits. Keep one blank line above and below the heading line, as the source had.
 
@@ -76,7 +80,7 @@ Assume nothing autolinks. The failure is silent and it always eats the one thing
 Run all of it, in the composer, before the submit click. Every item is here because skipping it shipped a defect:
 
 1. Zero literal markdown where the platform renders it: no ` ``` `, no `^#{1,6} `, no `](http`, no stray backticks.
-2. Every URL in the source is an `a[href]` in the composer — or the platform is one whose linkifier is proven to fire server-side, and you say so in the ledger.
+2. Check body URLs and supported named links in the composer or on read-back for server-side linkifiers. Where named links are unavailable, compare the handle lines against their labels alone. Reject any added profile URL or lost project URL.
 3. Paragraph count and order match the source, and the first and last block are the source's first and last.
 4. Character-for-character diff of every block against the source. Rich editors *move characters*: Patreon drops the last letters of a paragraph (`…the last wor`) and appends them to the closing URL (`…/slugd`); Ko-fi's Froala does the same to several blocks at once. Compare per block, not by total length — the totals match.
 5. Attachment count equals what the post file declares.
