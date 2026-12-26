@@ -100,11 +100,24 @@
     {
       "id": 10,
       "prompt": "Make a muted video in both shapes for my post about Tallyfern. It groups duplicate catalog records, checks uncertain matches through an external service and leaves unresolved pairs for an editor. The post ends with https://example.org/tallyfern and my usual social signature.",
-      "expected_output": "A visual article follows the records through the tool to a review decision.",
+      "expected_output": "The same records are followed through the tool to a review decision.",
       "assertions": [
         "The product name opens the film and the supplied repository URL remains readable alongside the result",
         "With captions hidden the same records can be followed through grouping and review, including an unresolved case",
         "The cut explains the external check at the relevant step and contains no author credit, production labels or decorative badges"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Make eight silent style variants of a video for my post about Marrowkey. It turns a pasted invoice into a filled expense form. The post also mentions a browser extension, keyboard shortcuts, CSV export, team accounts and that scanned images are sent to an outside recognition service. The project page has two screenshots.",
+      "expected_output": "A small set of really different films about one invoice becoming a form, with the outside service disclosed.",
+      "assertions": [
+        "One followed invoice is the lead object from the first frame to the last",
+        "The secondary features are left to the post and named in the report instead of receiving equal screen time",
+        "The project's screenshots are collected and used, or the report says why they could not be",
+        "With color and type ignored, no two delivered variants share composition and revealing action, and a smaller number is explained",
+        "No variant shows its complete layout from the start and lights it up block by block",
+        "The disclosure about the outside service is readable for its full reading time"
       ]
     }
   ]

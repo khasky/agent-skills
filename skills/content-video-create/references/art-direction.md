@@ -15,6 +15,8 @@ Use `references/directions.md` as a menu of 100 directions. The original gallery
 | 77–88 Illustration and performance | Recognizing an intention, action or reaction |
 | 89–100 Fields, signals and environments | Following a pattern or moving between scales |
 
+A row there names a picture. The seconds, phases and holds of common explaining moves are in `references/moves.md`. Use a move as the lead of one beat only. If two beats want the same one, the second is a repeat of the first idea or needs another action.
+
 Identify the hardest relationship in the script. Choose candidates from more than one suitable section. For spatial relationships start with a Three.js scene on the HTML page. For exact quantities, source text and real interfaces keep the evidence flat. A spatial reveal can resolve into an aligned chart or passage. Apply each row's rejection test to the actual shot. Drop a failed direction even if it would add variety.
 
 ## Avoid repeating a recent cut
@@ -28,7 +30,7 @@ Before shortlisting, compare against the last few accessible films in this serie
 
 ## Put a choice on screen
 
-For complete video alternatives, lock the short script and timeline first. Apply each treatment to the full sequence and verify that the result and any caveat survive. The single-moment comparison below is for choosing a look.
+For complete video alternatives, lock the spine, supports and limit, and let each treatment have its own staging, timing and wording. Build the opening, proof and ending frames of all of them first. Compare them in grayscale with the text hidden. Two that share composition and revealing action are one alternative, whatever their names. Deliver as many as are really different, even when more were requested, and say why. Two or three distinct films beat eight colorings. Verify that the result and any caveat survive in each. The single-moment comparison below is for choosing a look.
 
 Take the hardest moment to explain, including the longest essential label or the smallest detail. Render two or three small frames of that moment side by side in the primary shape. Keep the claim, text, state, duration and viewing size constant. Sample after the text has landed. Check the full motion envelope leaves clearance for type in every option. Label the options outside the picture. Reuse the same assets and clock.
 

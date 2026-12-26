@@ -15,19 +15,23 @@ Choose the sequence that fits the source.
 | Explanation | Unfamiliar idea, concrete comparison, how far the comparison holds |
 | Advice or opinion | Decision, reason, suggested action and when it applies |
 
+**Choose the spine.** Rank the points of the post. One is the spine: the thing a viewer should repeat. At most two supports make it believable, and one limit keeps it honest. Everything else stays in the post, and the report names it. A topic is not a point: "deployment" is a heading, while what the viewer gains or risks by it can be a support. If two points compete for the spine, the post holds two films, so take the one its ending rests on. Giving every topic equal seconds is a table of contents.
+
 Draft one short thought per beat. Name the subject in the opening. Let each later thought answer a question raised by the last. Carry a noun or a visible object across the join so references stay clear. Write complete clauses where the picture cannot supply the verb. A short label works when the viewer can already see the relationship. End on the actual finding, limitation or useful action. An author recommendation stays a recommendation even if a number appears in the previous shot.
 
 Pair every thought with a visual change that explains it. Show which part was added, which condition filtered the set, or what remained unchanged. Reuse the affected object and direct attention to the difference. If swapping in another post's words leaves the animation equally plausible, redesign the action. For a conceptual diagram, distinguish illustration from measured data or actual product output.
 
 ## A product workflow in motion
 
-List the essential points of the whole post before selecting an example. For each supported point, assign a visible moment in the storyboard. Cover the task, representative inputs, distinct capabilities, what changes, the useful output and the limits that affect its use. Include deployment or data handling when it matters to the decision. A single example can connect these points. If it only shows one feature, widen the sequence to cover the rest.
+List the points of the whole post, then apply the spine rule above. Assign the spine, each support and the limit a visible moment. Deployment or data handling earns a support when it changes the viewer's decision. A tool with many capabilities is shown through one followed end to end, plus one image of its breadth. That image is seen as an amount and never read as a list.
+
+**Cast one lead.** Pick the object the spine happens to: the record, the request, the file. It is there in the first frame, changes in every beat and returns at the end in a state the opening makes readable. Other objects enter because the lead meets, opens or becomes them. A beat may leave the lead to show scale, and the join out and the join back both start from its shape or position.
 
 Show the input before it changes. Keep it identifiable as an operation adds, removes or transforms something. Reveal the consequence where it occurs and show how the result informs the next action. For multiple paths, show where they diverge and how their outcomes differ. Highlighting successive paragraphs of a finished diagram alone fails this test.
 
 When the source identifies a public product page or repository relevant to the post, show its exact URL once in a stable, readable position alongside the result. Reserve enough time to read it. Omit unrelated links, tracking links and private addresses. Never guess a destination.
 
-Review with captions hidden first. The workflow should still be traceable. Restore captions and match every essential point to a timestamp in each cut. If a point is missing, revise the action or extend the cut within the requested duration. Under a hard cap, combine related steps and report any remaining omission. Never hide the limitation that changes the conclusion.
+Review with captions hidden first. The workflow should still be traceable. Restore captions and match the spine, supports and limit to a timestamp in each cut. If one is missing, revise the action before adding words. Report the points left to the post. Never hide the limitation that changes the conclusion.
 
 ## The beats
 
@@ -40,17 +44,21 @@ A film this short makes one argument. The usual order, with beats merged or drop
 | Proof | 4 to 10 | The consequence, seen. This is the largest share of the film |
 | Close | 2 to 3 | The sentence, or the line to remember, standing still |
 
-For each beat write: *the viewer now believes ___*. A beat that cannot finish the sentence is cut. Two beats that finish it the same way are one beat.
+For each beat write: *the viewer now believes ___*. A beat that cannot finish the sentence is cut. Two beats that finish it the same way are one beat. Beats differ in length, because the proof is worth more seconds than the setup. Equal slots mean nobody chose.
 
 Check the script in order with no visuals. Restore a missing subject, connection or conclusion. Then hide the captions and check whether the action still shows the relevant change. Text can supply names, reasoning and qualifications that an image cannot express.
 
 ## Standalone review
+
+Whoever built the film knows what it means and reads the meaning into it. Where the session can start another agent, hand the review to one with a clean context. Give it only the frames from the decoded file with their times, the post, and the questions below. Leave out the storyboard, the intentions and the history of fixes. Ask it to write its retelling from the frames before it opens the post, and then to answer pass or fail with a time for each. Failed answers are fixed or disputed with evidence, never averaged away. With no such agent, review it yourself and say so.
 
 Review the decoded cut in order, muted and without the accompanying post. Use playback at normal speed when available. Otherwise inspect a sequence of frames including all settled captions and transitions and report that limitation.
 
 1. Retell the subject, what explains it and the result in a sentence using only information visible in the cut. Point to the time each becomes clear. A topic or a pair of numbers alone fails.
 2. Compare that retelling with the intended answer and the source. Reject a missing logical step, a stronger claim or a lost caveat. If the ending only works with the original post open, rewrite the preceding beat and ending together.
 3. Check each join for continuity of meaning as well as movement. If the next caption answers a different question, add the missing connection or remove the detour. Retest the complete sequence after timing changes. Never claim an independent viewer test from a self-review.
+4. Hide the captions and say what changes in each beat. A beat described as "another block appears" fails.
+5. Name the lead object and where it is at the start, middle and end. Point to the moment the proof lands and how long it stays.
 
 ## Plan the edit
 
@@ -59,6 +67,15 @@ Give each beat an in point, an action cue, a settled state and an exclusive out 
 Choose coverage for the question. Establish enough space to understand the action, move close for the cause, then show the changed relationship. An uninterrupted move suits a continuous process. A cut suits a change of scale, elapsed time or a contrast. Keep screen direction across the line of action unless a visible turn reorients the viewer. Place the incoming subject near the outgoing point of attention or allow a beat to find it.
 
 For a demonstration, mark intention, contact, response and consequence separately. Show the actual result long enough to inspect it. In a comparison keep scale, camera and baseline fixed. For discrete values reveal the measured states directly. A moving mark between them can look like a measurement.
+
+## Holds come before motion
+
+Take the stillness out of each beat's budget first, and give motion what is left.
+
+- The proof, the name and the closing thought stay still for at least a second after they settle, beyond any reading time still running.
+- A group that arrives together gets half a second of rest before the next event.
+- The lead's main action takes about three seconds from preparation to rest. A demonstrated interaction runs at the speed a person would perform it.
+- When a first cut feels wrong, suspect it is too fast. Remove an event before shortening a hold.
 
 ## Reading time
 
@@ -101,7 +118,7 @@ A caption stays fully visible for at least half a second plus 0.3 seconds per wo
 
 The frame at the end of one beat is the beginning of the next. In order of preference:
 
-1. Something stays, and the world around it changes.
+1. Something stays, and the world around it changes. Check that a moving line starts from where its object is on that frame, since both may still be traveling.
 2. Something on screen becomes the next scene: it grows past the frame, splits open, empties out.
 3. A cut in the middle of a movement, with direction and speed matched on both sides.
 4. A hard cut, when the contrast is the meaning.
@@ -118,6 +135,7 @@ Same beats, same seconds, different staging. What stood side by side stands one 
 
 - Every scene built the same way: label, headline, three cards.
 - Everything fading and sliding up at the same speed on the same curve.
+- Coming beats already visible as gray ghosts.
 - Floating particles, pulsing glows, slow creeping zooms.
 - A progress bar, a scene counter, a timecode or corner marks, drawn as part of the film.
 - Three one-word sentences in a row. "Not just this. That."
