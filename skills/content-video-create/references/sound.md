@@ -6,11 +6,21 @@ Read when the user asked for sound, picked it when offered, or supplied a track.
 
 | Level | What it is | What it needs |
 | --- | --- | --- |
-| Silent | The default. Feeds start muted and the film is already complete | Nothing |
+| Silent | Keep a silent master for every film. Software promos also get the default music treatment when authorized. | Nothing |
 | Effects | A few short recorded sounds on visible events | Network access to a library of free sounds, or files the user has |
 | Music | A bed under the film, with or without effects | The user's own track, or a generation the user has chosen and agreed to pay for |
 
 A request for "simple sound" means effects. Music is never added on the strength of that request.
+
+### Default musical direction
+
+Unless the user specifies a different style, use calm instrumental downtempo. Start around 96 BPM with a soft low pulse, sparse muted percussion, a delicate repeating synth figure and a warm, slowly changing pad. Leave space between notes. Allow a slight lift at the main reveal and a gentle resolution under the link. Avoid vocals, sharp attacks, heavy kicks, drops and bright lead sounds that compete with the captions.
+
+For a single take, choose downtempo. When several alternatives are requested, an occasional organic house take can add variety. Keep it relaxed, with a quieter, rounder kick, fewer drum hits, soft plucked tones and subdued high frequencies. Do not rotate styles randomly across renders or add extra generations just for variety.
+
+Listen through the busiest caption at matched loudness. If the beat or a high note pulls attention away from the words, soften it in the mix. For a visual comparison, use the same approved recording, start time and mix across variants with the same timeline. Preserve the recording for revisions.
+
+When the user asks for alternatives to a rejected track, keep the stated musical brief and vary the groove, tempo and lead instrument across takes. A rejected take alone tells you nothing about which of those qualities the listener disliked. Compare the takes on the same video at matched loudness with individual playback controls. Check that starting a take stops the previous one. Keep earlier exports and wait for the user's choice before applying a new soundtrack to the full set.
 
 ## Effects
 
@@ -64,7 +74,7 @@ Beside each option say what decides between them: what it costs or that the pric
 
 - Instrumental, unless the user wants a voice.
 - Feel, tempo in beats per minute, two or three instruments, and the shape: where it is held back and where it opens. Describe the film's mood and not its subject. No artist, song or label is named.
-- A tempo whose beat is a whole number of frames: at 30 frames a second, 90, 100, 120 or 150.
+- For frame-locked accents, prefer a nearby tempo with a whole number of frames per beat, such as 96 BPM at 24 fps or 90 BPM at 30 fps. For a background bed, keep the musical feel and round each cue independently.
 - Length: the film plus a few seconds, then trimmed. Models start late and stop early, and several have a minimum length.
 - The post's text and the user's private details stay out of the prompt. The mood is enough.
 
