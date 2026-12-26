@@ -1,5 +1,7 @@
 # pixelfed
 
+On the newer `/compose` page, use the single file picker under New post. Fill `#compose-caption` and `#compose-alt` directly, verify the live counter, one file and Public audience, then use Share. The older chooser instructions below apply only when those controls are absent.
+
 Driven end to end on `pixelfed.social`. The notes below the measured ones predate that run.
 
 Read-back baseline is the `N Posts` counter on `pixelfed.social/<handle>`. Compose at `/i/web/compose`, which offers New Post · New Story · New Collection; `New Post` opens the OS file chooser immediately, with no modal first, so the script that clicks it ends there and the chooser is answered with `browser_file_upload`. The upload step states its own limits on screen: up to 20 photos or videos, `jpeg, png, gif, webp, mp4, heic`, 15 MB each.

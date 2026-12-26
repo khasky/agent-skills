@@ -1,5 +1,7 @@
 # x
 
+On the dialog layout, scope the textarea labelled What's happening?, file input and exact Post button to the open dialog. Check the accessible character count before submitting. A return to Home needs a profile and permalink check.
+
 ## Account health during preflight
 
 After confirming the signed-in handle, inspect the rendered home page, the account's own profile and the All tab of notifications for platform-issued account notices. Open a notice's informational details when needed to establish whether it concerns this account and what it restricts; do not dismiss it, appeal it or change account settings. Look for temporary spam or authenticity labels, reach restrictions, locked or suspended status, posting limits and security or verification requirements. Read the meaning in the browser's language, not only English keywords; ordinary profile badges and other users' posts are not account warnings.

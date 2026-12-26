@@ -17,9 +17,15 @@ Type the whole block into the textarea (Ctrl+A, Backspace first — the editor r
 Upload the image first, then write the front matter around its URL — and take that URL from the upload widget, never from the page HTML. `input#image-upload-field` (`accept="image/*"`) takes the file with `setInputFiles`. Once it finishes, dev.to renders the ready-made markdown into a copyable `input` sitting under the upload field, in the form `![Image description](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/<id>.<ext>)`. Read that input's `value` and parse the URL out of it:
 
 ```js
-const md = [...document.querySelectorAll('input,textarea')].map(x => x.value || '')
-  .find(v => /^!\[.*\]\(https:\/\/dev-to-uploads\./.test(v));
-const url = md.match(/\((https:[^)]+)\)/)[1];
+// Capture before upload. Some versions insert Markdown into the article itself.
+const uploads = () => new Set([...document.querySelectorAll(
+  '#article_body_markdown, input[value*="dev-to-uploads"], input[readonly], textarea[readonly]'
+)].flatMap(el => [...el.value.matchAll(/!\[[^\]]*\]\((https:\/\/dev-to-uploads\.[^)\s]+)\)/g)].map(m => m[1])));
+const before = uploads();
+// Upload once and wait for completion, then compare in the same editor.
+const added = [...uploads()].filter(url => !before.has(url));
+if (added.length !== 1) throw Error('Check the new upload in the editor');
+const url = added[0];
 ```
 
 Do not regex the page HTML for a CDN pattern. A regex like `/https:\/\/dev-to-uploads\.s3\.amazonaws\.com\/uploads\/articles\/[\w.-]+/` matches the *first* such URL in the document — a foreign asset belonging to another article in the editor shell — and publishes that image as both the cover and the in-body picture while the upload itself worked. Two details make the mismatch invisible to that kind of regex: the real host is `s3.us-east-2.amazonaws.com` (not the bare `s3.amazonaws.com` other assets use), and the file keeps its original extension, so a JPEG upload yields `.jpg`, not `.png`.

@@ -1,5 +1,7 @@
 # ko-fi
 
+On a published Blog post, inspect the open shadow root of .article-host for body text, headings and links. The surrounding document holds the featured image and tags. A blank body in document.body.innerText alone is inconclusive.
+
 The post type is decided by the source, not by whichever composer opens first. Ko-fi's Create menu offers `Post · Image · Blog post · Video · Poll · Audio`, and they are different objects on the feed: an Image post is a picture carrying a 50-character title and a 700-character caption, with no permalink of its own; a Blog post is an article with a headline, a rendered body, a featured image and its own `ko-fi.com/post/<slug>` URL. A campaign unit written as an article belongs in the Blog editor, and pushed through the Image dialog because it is the easier one to drive, it lands on the feed as a captioned photo with no permalink, no headings and its body cut to 700 characters. That is a defect, not a shorter version. Decide before opening anything: the source carries a title and structure -> Blog post; a short update with a picture and no structure -> Image; a short update with no picture -> the quick update. Having an image is never the reason to pick Image. A body that will not fit the type the source calls for is a question for the user, never a licence to switch to the type that happens to open.
 
 Check: `ko-fi.com/Manage/` confirms the session, but the composer is not there — it lives on the creator's own page, `ko-fi.com/<handle>`.

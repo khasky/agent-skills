@@ -1,5 +1,7 @@
 # quora
 
+Test a single rich HTML paste in the empty Create Post body before using manual block entry. When sections populate, count the plain sections, link spans and hyperlink embeds against the source. Attach once through the dialog's image-only input and verify one image section. Confirm the links on the published page.
+
 Check: `quora.com` — the home composer reads `What do you want to ask or share?` with `Ask`, `Answer` and `Post` beneath it, and the header carries the account's avatar; a signed-out session gets the login wall instead. Compose: the `Post` control opens the Create Post dialog, which holds `button.puppeteer_test_audience_picker` (defaults to `Everyone`, meaning the personal profile, with the account's Spaces listed under it), one `[contenteditable="true"]`, and `button.puppeteer_test_modal_submit`. Leave the audience alone for a personal post. `Escape` closes the whole dialog, not just a menu, and takes the typed body with it.
 
 The editor is its own block model, neither markdown nor a paste target. Each paragraph is a `div.section[data-type="plain"]`, and images arrive as `data-type="image"` sections. A `fill` lands the first paragraph; everything after it is a real `Enter` keypress followed by `document.execCommand('insertText', ...)` in the next call, which the editor accepts and which carries non-BMP emoji through unharmed. Strip inline backticks and every other marker before typing — nothing renders here, so markers publish as characters.

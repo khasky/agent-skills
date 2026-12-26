@@ -1,5 +1,7 @@
 # instagram
 
+If the sidebar has only the Post icon, click it once and check for the creation dialog before another click. For a vertical reel choose 9:16, verify the crop viewport and full duration, and check Sound on before Share.
+
 Check: `instagram.com` — home feed with the new-post (+) control. Compose: new post → upload the attachment (required — no attachment reached this phase only by a preflight bug: stop) → caption → share. Read-back: own profile grid. Quirk: caption links are not clickable; that was the campaign's problem, not this phase's — post the caption as written. Bio-CTA captions depend on the Phase 3 bio-link check having passed: the bio edit (when the user confirmed it) goes through the profile's own edit flow — the website/bio field only.
 
 Full flow as observed (UI in Russian; English labels in parentheses):

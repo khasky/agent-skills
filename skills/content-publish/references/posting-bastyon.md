@@ -1,5 +1,7 @@
 # bastyon
 
+Scope the permalink lookup to the author's new `.share_common` card containing the opening sentence. Its 64-hex `id` can appear before its `.metapanel`. The first global panel can belong to yesterday's post. Check the text and image on the permalink and report any blockchain confirmation hold.
+
 Always the ordinary update, never the long read. Bastyon carries a second composer for long-form articles, and a campaign unit put through it publishes as an article card the feed shows collapsed behind a title — a different object from the post the rest of the campaign is made of, with a different reader experience and different reach. The post type for this skill is the short update: the `What's new?` field on `bastyon.com/<handle>?read=1`, the dropzone beside it, and `div.dopost`. Where the body is too long for that composer, that is a question for the user — a shorter post, or skipping the platform — not a reason to reach for the long-read editor.
 
 Check: `bastyon.com/index` — when the app hydrates, the feed renders with the account link and a PKOIN balance, which is the only signed-in signal available. The composer a user sees is a field with `placeholder="What's new?"`.

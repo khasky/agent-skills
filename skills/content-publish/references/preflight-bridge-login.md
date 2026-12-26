@@ -6,7 +6,7 @@ Phases 1 and 3 of the run. Read it before Phase 1, before the first browser call
 
 The Playwright MCP `--extension` bridge to the user's own browser is required — that is where the logged-in sessions live. Extension mode attaches to Chrome or Edge; nothing else. List tabs first and read what you get:
 
-- A lone `about:blank` → the bridge is not attached; you are on a spawned clean browser with no sessions, which would only hit login walls. Stop and have the user connect it. Extension missing entirely → point them at the install, in Chrome or Edge: <https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm> (source and setup: <https://github.com/microsoft/playwright/tree/main/packages/extension>), then re-run the preflight rather than proceeding on a spawned browser.
+- A lone `about:blank` is inconclusive. Check `page.context().browser()?.version()` in the selected bridge. The value `Extension-Bridge` confirms extension transport even with a blank tab. Verify the engine and a visible signed-in identity before proceeding. If attachment cannot be verified, stop and reconnect. Extension missing entirely → point the user at the [official extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm), then repeat preflight.
 - A lone `connect.html` (the bridge's own relay page) → the bridge is attached and the user simply has no other tab open. This is normal. Never touch that tab; open one working tab beside it.
 - The browser tools are listed but the session says the MCP server needs authentication → the bridge is configured and not connected. That is the token case, not a missing bridge and not a reason to look for another way to reach the platforms.
 

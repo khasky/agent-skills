@@ -1,5 +1,7 @@
 # imgur
 
+Use keyboard typing for tag names. After each Enter verify a nonempty chip. A blank .TagView-remove counts toward the limit and can trigger invalid tags provided. Clear empty draft chips before submission.
+
 Check: `imgur.com/upload` signed in shows `Drop images here` with `Choose Photo/Video`, `Paste image or URL` and `My Uploads`; the header links to `/user/<handle>/posts`.
 
 Compose: the file input accepts `.jpg .jpeg .png .gif .apng .tiff .tif .bmp .xcf .webp` and the common video formats, multiple. After the upload the post editor takes a title, a description per image (plain text) and tags, and the post is hidden by default. `Post to Community` (or the equivalent control on the finished post) is the outward-facing step and the one the run confirms before taking; a hidden post is reachable by link only. The image is the post: the description is the caption.

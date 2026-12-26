@@ -10,7 +10,7 @@ Not installed yet, or the user wants a second browser dedicated to these account
 
 ### The target gate — mandatory, before the first navigation
 
-A tool that exists is not a bridge that is connected. Three states, and only the first is ready: attached (tabs answer); *present but unauthenticated* — the browser tools are listed yet the session reports the MCP server needs authentication, or the extension's status page says `No clients are currently connected`, which is the token case below and not a reason to fall back to fetching; absent — no browser tool at all, or a lone `about:blank` from a spawned clean browser.
+Verify extension transport before checking the profile. A lone `about:blank` can belong to an attached bridge. Follow the version check in `preflight-bridge-login.md`. A missing tool, authentication error or unverified connection requires reconnection. Never switch to a clean browser or fetch the platform outside the selected bridge.
 
 Never begin on whichever bridge answers first. Run these four steps and get a yes:
 

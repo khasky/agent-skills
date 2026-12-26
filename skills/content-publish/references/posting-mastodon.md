@@ -1,5 +1,7 @@
 # mastodon
 
+On the New Post layout, use the open dialog's textarea, file input and Publish button. Check the attachment in the dialog before publishing and verify on the profile.
+
 Check: `https://<instance-from-frontmatter>/home` — the compose column renders the handle, the visibility control ("Public, quotes allowed") and the live character budget. Compose: `textarea.autosuggest-textarea__textarea` (placeholder "What's on your mind?"), coordinate-click and type; submit is the button labelled "Post". The textarea empties on success. The whole flow works first try — no actionability fights, no intent route needed.
 
 Read-back: `https://<instance>/@<handle>`, newest `/@<handle>/<numeric-id>` link. Mastodon shortens the displayed URL ("code.claude.com/docs/en/cross-…"), so a tail comparison against the page text fails on a post that is perfectly intact — open the permalink and compare the `a[href]` of the link instead, which carries the full URL.

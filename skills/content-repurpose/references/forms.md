@@ -4,6 +4,8 @@ A run writes three files and no others. Each one is a form that serves a group o
 
 ## 1. The three forms
 
+When HackerNoon is selected, check its 300-word minimum separately. Count prose without the footer, tags or link destinations. If the shared long form falls short, plan a HackerNoon-only expansion in the handoff notes, keeping the three source files intact. Add a practical example grounded in the source and disclose the author's connection when promoting their own tool. Flag any unapproved extra copy before publication. Include a separate 1400x600 featured image in the media plan. Verify the live editor's count and cover during publication.
+
 | Form | File | Default platforms | Ceiling | Carries | Never carries |
 | --- | --- | --- | --- | --- | --- |
 | long | `3-long.md` | `blogger`, `buymeacoffee`, `deviantart`, `devto`, `dreamwidth`, `github-gists`, `hackernoon`, `hashnode`, `ko-fi`, `livejournal`, `mataroa`, `medium`, `patreon`, `substack`, `telegraph`, `teletype`, `tumblr` | section 3 | `##` and `###` headings, fenced `text` blocks, lists, a labelled reference list, the footer | an H1, a tag line, a markdown table |

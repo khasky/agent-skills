@@ -1,5 +1,7 @@
 # telegraph
 
+After an HTML paste, compare all anchor labels and hrefs with the source, including the byline. Quill can preserve headings and the image yet strip every link. For each missing link click inside its paragraph or address, select only the label, click #_link_button, verify input.prompt_input has focus, replace its value, and press Enter. Check that label's href before moving to the next. Reopen the published page to verify the full ordered list.
+
 Check: nothing to check — `telegra.ph` has no account. Compose: `telegra.ph` itself, three fields in one page (title, author, body). Publish gives a permanent URL.
 
 The title goes in title case (`form-files.md`), and the author field takes exactly the byline the user gave in the decision sweep: the name, plus its address where they gave one. With no account behind the page, that line is the only thing that says whose article it is, so it is never improvised and never left blank by default. Read both back on the published page.

@@ -1,5 +1,7 @@
 # facebook-wall
 
+For a single video on a personal wall, verify the per-post audience without changing the default. Remove any competing link preview before attaching. Check one video and its duration. In the published story, hover its own timestamp and re-read the anchor pathname. A video story can resolve to a stable /reel/<id>/ after hover.
+
 After the JS submit click the dialog node keeps its text, and polling it reports failure on a post that published. `el.click()` on the dialog's `Post` published correctly, but a 30-second poll of `[role="dialog"][aria-label="Create post"]` returned the full composer text on every tick — the node was stale, detached from what the user saw, and a screenshot showed no dialog on screen at all. Reload the profile and look for the post; there it was, stamped `1m · Shared with Your friends`. Never conclude "the submit did nothing" from a dialog that is still in the DOM here.
 
 The permalink is not extractable from the timeline. Facebook obfuscates the timestamp anchor (`?__cft__[0]=…` with no `pfbid`), so the post's own URL cannot be captured from the profile. The photo's `/photo/?fbid=<id>&set=…` link is stable and identifies the post — record that, and say in the report that it is the photo permalink rather than the post's.
