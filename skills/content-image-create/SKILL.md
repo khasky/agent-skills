@@ -67,6 +67,10 @@ No approval is asked for between the steps. The user sees a finished picture and
 
 ## Product workflows as visual articles
 
+Check the product's documented scope before naming supported tools. If the source highlights a few examples from a broader category, name the category in the main description. Mark any illustrated case as an example. Check the headline, diagram labels and icons together for an implied exclusive list or an unsupported promise of universal coverage.
+
+For a promotional image, put a short plain-language description of the product beside its name in every variant. Name the kind of product and the job it does. Include free access or another important price condition when the user or a current primary source confirms it. Preserve limits on free tiers and trials. An open-source license alone does not establish the price. Keep this line readable at phone size and inside the tall frame's central crop.
+
 Unless the user chooses another treatment, set the product name prominently above a flat editorial diagram. Pair a serif headline with short sans serif explanations and use one accent to guide the eye. Place the explanation beside the diagram in a wide frame and below the relevant step in a tall one.
 
 Map the essential points from the whole post to visible parts of the figure. Trace a representative input through each meaningful operation to a useful result. Show distinct capabilities as branches where they change the outcome. Put a constraint beside the step it limits. Explain hosting or data handling where it affects the decision. A single illustrative match is insufficient when the post covers a broader workflow.
@@ -89,6 +93,7 @@ Every item is checked on the rendered files, not on the markup:
 - No element crosses the frame or is clipped, no two texts overlap, and no character fell back to an empty box. Measured in the page, then confirmed by eye.
 - Every name, command, number and quote in the picture is found in the source by searching for it. One that is not found is removed or explained.
 - For product workflows, trace the input, change and output in each rendered shape. Match each essential source point to a visible element. Check the name and applicable URL at phone size and remove stray labels and attribution.
+- For promotion, hide the post and inspect each image at 360 pixels wide. Can someone unfamiliar with the name tell what the product is, what it does and whether the stated access terms apply? Revise any variant that requires the caption to answer.
 
 - At 360 pixels wide the headline and every label the claim depends on can be read.
 - In the vertical, everything the claim depends on is inside the middle 900 x 1125, so a 4:5 crop keeps it.
