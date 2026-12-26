@@ -73,6 +73,8 @@ What each form covers, by source type. These are default orders; the source's ow
 - Short: the stance with its reason, the proof, the split in one sentence, the verdict.
 
 **Project/repository.**
+
+For promotion, use the promotional shape in `references/brief-and-anchors.md`. For a repository summary:
 - Long: what it is, what it contains, how it works, the verified install and how to update it, how a user checks it works, limits, who it is for, the link. Each section is built from the repository itself (`SKILL.md` Phase 0), naming the project's own parts and what each one does for the reader. The projects it learned from get one sentence in the opening at most.
 - Regular: what it is, the headline result, the practical use, the caveat, the link.
 - Short: what it is, what it gives the reader, the proof, one verdict.

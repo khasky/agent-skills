@@ -20,6 +20,7 @@ Counted:
 
 Read:
 
+- **Project promotion** - read the opening paragraph alone. Can a new reader name the project, the task and the benefit? Read the rest without the link. Can the reader explain how the project helps? Rewrite if either check fails or if the pitch recites features, sample figures or README observations. Check that every promised outcome follows from a documented behavior.
 - **Fidelity** - every claim traces to an evidence line with its condition, quotations verbatim, peers locked, numbers and negations unchanged after any wording fix.
 - **Each form alone** - read every form as the brief's `Audience`, without the others: no term it does not know goes undefined, no name differs from the glossary. Read the short: it carries the finding and the reason to care, and ends on a verdict. Read the regular alone: it makes the argument and names its proof. Read the long: it would satisfy someone who came for the source.
 - **Why and when** - the long and regular forms say why, for which tasks, when to use the alternative, and the caveat.

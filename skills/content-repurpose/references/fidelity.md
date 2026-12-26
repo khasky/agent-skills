@@ -23,6 +23,8 @@ Write `source-notes.md` with the evidence lines defined here: `[C#]` claims, `[N
 
 ## 2. The module map
 
+For explicit project promotion, map only the reader's task, the behavior that helps, its practical consequence, how to start and material limitations. Use the repository to verify each point. Leave unrelated sections out of the map.
+
 Then the module map `[M#]`, which is what keeps the output recognisably the source. For a guide the modules are its real sections and paths, each with a role: `prerequisite` (what must exist before any path works: an account, a key, a runtime version, a plan tier), `primary-path` (at most 2), `secondary-path`, `decision-axis`, `caveat`, `troubleshooting`, `auxiliary-detail`. Each module records its portable takeaway (one sentence that survives in a short post), its medium details, its deep details, its representation in the source (prose, list, steps, code/config, table) and the evidence IDs behind it. For the other source types the modules follow the source's own sections, and the shapes in `references/authored-style.md` section 4. For a project whose repository was read in Phase 0, the modules are the project's own parts: what it is, what it contains, how it works, how it is installed and updated, how a user checks it works, and where it stops.
 
 Where the subject came from is context, never a module: the projects it learned from, the tools that inspired it, the competitors it answers. It gets one sentence in the long form's opening at most, and it stays out of the short form and every title, unless the source is itself a comparison.
